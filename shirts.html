@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shirts - Indian Terrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .brand-title,
+    .announcement-bar,
+    .main-header .logo img+.brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+    }
+    .shirts-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/nav/nav_shirts.jpg') center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .shirts-hero h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .shirts-banner {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+      background-color: #f8f8f8;
+      color: #333;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .shirts-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-width: 100%;
+      object-fit: cover;
+    }
+    @media (max-width: 992px) {
+      .shirts-banner img {
+        min-height: 300px;
+        object-position: center;
+      }
+    }
+    @media (max-width: 768px) {
+      .shirts-banner img {
+        min-height: 250px;
+      }
+    }
+    @media (max-width: 576px) {
+      .shirts-banner img {
+        min-height: 200px;
+      }
+    }
+    .btn-primary {
+      background-color: #c19a6b;
+      color: white;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #c19a6b;
+      color: #c19a6b;
+    }
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+  </style>
+  <div class="announcement-bar">
+    Diwali Sale: Additional 15% OFF on order of ₹2999 or above
+  </div>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.png" alt="Indian Terrain">
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-bar">
+    <div class="nav-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span class="material-icons">menu</span>
+      </button>
+      <button class="search-toggle" id="searchToggle" aria-label="Search">
+        <span class="material-icons">search</span>
+      </button>
+      <nav class="main-nav">
+        <div class="nav-search" id="navSearch">
+          <input type="text" class="search-input" placeholder="Search products...">
+          <button class="search-button" type="button" aria-label="Search">
+            <span class="material-icons">search</span>
+          </button>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="new-arrivals.html" class="nav-link">NEW ARRIVALS</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="shirts.html" class="nav-link active">SHIRTS</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="shirts.html?category=printed" class="dropdown-link">Printed Shirts</a></li>
+                <li><a href="shirts.html?category=solid" class="dropdown-link">Solid Shirts</a></li>
+                <li><a href="shirts.html?category=checked" class="dropdown-link">Checked Shirts</a></li>
+                <li><a href="shirts.html?category=striped" class="dropdown-link">Striped Shirts</a></li>
+                <li><a href="shirts.html?category=linen" class="dropdown-link">Linen Shirts</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_shirts.jpg" alt="Shirts Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="bottomwear.html" class="nav-link">BOTTOM WEAR</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#shorts" class="dropdown-link">Shorts</a></li>
+                <li><a href="#joggers" class="dropdown-link">Joggers</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_bottomwear.jpg" alt="Bottom Wear Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#winterwear" class="nav-link">WINTERWEAR</a>
+          </li>
+          <li class="nav-item">
+            <a href="#plus-size" class="nav-link">PLUS SIZE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#winter-sale" class="nav-link">WINTER SALE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#winter-sale-collection" class="dropdown-link">Winter Sale Collection</a></li>
+                <li><a href="#festive-sale-t-shirts" class="dropdown-link">Festive Sale T-shirts</a></li>
+                <li><a href="#festive-sale-jeans" class="dropdown-link">Festive Sale Jeans</a></li>
+                <li><a href="#festive-sale-trousers" class="dropdown-link">Festive Sale Trousers</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <span class="material-icons" aria-hidden="true">favorite_border</span>
+          <span class="wishlist-badge" id="wishlistCount">0</span>
+        </a>
+        <button class="icon-btn" id="accountBtn" aria-label="Account" style="display: flex;">
+          <span class="material-icons" aria-hidden="true">person_outline</span>
+        </button>
+        <button class="icon-btn" id="logoutBtn" aria-label="Logout" style="display: none;">
+          <span class="material-icons" aria-hidden="true">logout</span>
+        </button>
+        <a href="cart.html" class="icon-btn" id="cartBtn" aria-label="Cart">
+          <span class="material-icons" aria-hidden="true">shopping_cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div id="toastContainer"></div>
+  <div class="shirts-banner">
+    <img src="https://www.indianterrain.com/cdn/shop/collections/shirts_banner_25082025.jpg?v=1756113733"
+      alt="Shirts Collection" class="responsive-banner">
+  </div>
+  <section class="products-section">
+    <div class="container">
+      <div class="products-header">
+        <div class="sort-container">
+          <label for="sort-by">Sort by:</label>
+          <select id="sort-by" class="sort-dropdown">
+            <option value="popularity">Popularity</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </div>
+      </div>
+      <div class="new-arrivals-products-grid">
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09870SS-Green_02_da104d57-83b3-43b2-8663-7a737610506f.jpg?v=1753272508&width=700" alt="Men Checked Half Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Checked Half Sleeve Cotton Shirt</h3>
+            <p>₹2,499</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #3d5a40;"></span>
+              <span class="color-option" style="background: #7a5c4d;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09866LS-Purple_02_5b6ee4c7-4e8a-4f2f-8b97-9b147dc88325.jpg?v=1753272484&width=700" alt="Men Checked Full Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Checked Full Sleeve Cotton Shirt</h3>
+            <p>₹2,599</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #e8e8e8;"></span>
+              <span class="color-option" style="background: #add8e6;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://www.indianterrain.com/cdn/shop/files/ITMSH05398LS-Burgundy_02.jpg?v=1741240019&width=700" alt="Men Solid Full Sleeve Cotton Stretch Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Solid Full Sleeve Cotton Stretch Shirt</h3>
+            <p>₹2,999</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #800020;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09524LS-Maroon_02_0d2eb0dd-e20e-4d7e-9168-e6d361f1fb5e.jpg?v=1760540081&width=700" alt="Men Slim Fit Checked Casual Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Slim Fit Checked Casual Shirt</h3>
+            <p>₹2,799</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #1e3a8a;"></span>
+              <span class="color-option" style="background: #4b5563;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH08842LS-Olive_02_4bcbbe75-681d-44bf-a348-04c4c5fc94b2.jpg?v=1760539839&width=700" alt="Men Formal Slim Fit Cotton Blend Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Formal Slim Fit Cotton Blend Shirt</h3>
+            <p>₹3,499</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #ffffff; border: 1px solid #ddd;"></span>
+              <span class="color-option" style="background: #f3f4f6;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09250LS-Pine_02_c3e0d0a7-9710-496b-b22c-5a73659892f8.jpg?v=1760539951&width=700" alt="Men Casual Checked Shirt with Patch Pocket">
+          </div>
+          <div class="product-details">
+            <h3>Men Casual Checked Shirt with Patch Pocket</h3>
+            <p>₹2,399</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #fecdd3;"></span>
+              <span class="color-option" style="background: #f9a8d4;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09278SS-Brown_02_07ac3b01-c313-4cc1-b436-65b24a4a78e0.jpg?v=1760539971&width=700" alt="Men Regular Fit Striped Formal Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Regular Fit Striped Formal Shirt</h3>
+            <p>₹3,199</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #1e3b5a;"></span>
+              <span class="color-option" style="background: #1f2937;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH08380LS-Brick_02_fdc898e2-50fc-4b8e-9512-5a3afba7b59a.jpg?v=1758208014&width=700" alt="Men Casual Checked Shirt with Contrast Collar">
+          </div>
+          <div class="product-details">
+            <h3>Men Casual Checked Shirt with Contrast Collar</h3>
+            <p>₹2,899</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #fef08a;"></span>
+              <span class="color-option" style="background: #fde047;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09587LS-Grey_Indigo_02_1965a227-64ec-499b-ba22-536f8eff5a15.jpg?v=1760540083&width=700" alt="Men Slim Fit Solid Formal Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Slim Fit Solid Formal Shirt</h3>
+            <p>₹3,299</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #14532d;"></span>
+              <span class="color-option" style="background: #166534;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .product-card {
+      position: relative;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-image {
+      position: relative;
+      padding-top: 125%;
+      overflow: hidden;
+    }
+    .product-image img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+    .product-details {
+      padding: 15px;
+    }
+    .product-details h3 {
+      font-size: 14px;
+      margin: 0 0 5px;
+      font-weight: 500;
+    }
+    .product-price {
+      font-size: 14px;
+      color: #333;
+      margin: 0 0 10px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .add-to-cart {
+      flex: 1;
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s ease;
+    }
+    .add-to-cart:hover {
+      background: #333;
+    }
+    .wishlist-btn {
+      background: #f5f5f5;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .wishlist-btn:hover {
+      background: #e0e0e0;
+    }
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+    }
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        if (link.textContent.trim() === 'SHIRTS' || link.getAttribute('href') === 'shirts.html') {
+          link.parentElement.classList.add('active');
+        }
+      });
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navContainer = document.querySelector('.nav-container');
+      const body = document.body;
+      function closeAllMenus() {
+        navContainer.classList.remove('mobile-menu-open');
+        const navSearch = document.getElementById('navSearch');
+        if (navSearch) navSearch.classList.remove('active');
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+          menu.classList.remove('active');
+        });
+        body.style.overflow = ''; 
+      }
+      document.addEventListener('click', function (e) {
+        if (!navContainer.contains(e.target) && !e.target.closest('.mobile-menu-btn')) {
+          closeAllMenus();
+        }
+      });
+      // Mobile menu toggle
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = navContainer.classList.toggle('mobile-menu-open');
+          body.style.overflow = isOpen ? 'hidden' : '';
+          const navSearch = document.getElementById('navSearch');
+          if (navSearch && navSearch.classList.contains('active')) {
+            navSearch.classList.remove('active');
+          }
+        });
+      }
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          closeAllMenus();
+        });
+      });
+      const searchToggle = document.getElementById('searchToggle');
+      const navSearch = document.getElementById('navSearch');
+      if (searchToggle && navSearch) {
+        searchToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const wasActive = navSearch.classList.contains('active');
+          closeAllMenus();
+          if (!wasActive) {
+            navSearch.classList.add('active');
+            const searchInput = navSearch.querySelector('.search-input');
+            if (searchInput) searchInput.focus();
+            body.style.overflow = 'hidden';
+          }
+        });
+      }
+      const closeSearch = document.querySelector('.search-close');
+      if (closeSearch) {
+        closeSearch.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeAllMenus();
+        });
+      }
+      const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+      dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const dropdown = this.nextElementSibling;
+          const isActive = dropdown.classList.contains('active');
+          document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu !== dropdown) {
+              menu.classList.remove('active');
+            }
+          });
+          dropdown.classList.toggle('active', !isActive);
+        }
+      );
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.has-dropdown')) {
+          document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.classList.remove('active');
+          });
+        }
+      });
+      // User dropdown
+      const userBtn = document.getElementById('userBtn');
+      const userDropdown = document.getElementById('userDropdown');
+      if (userBtn && userDropdown) {
+        userBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          userDropdown.classList.toggle('active');
+        });
+        document.addEventListener('click', function () {
+          userDropdown.classList.remove('active');
+        });
+        userDropdown.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      }
+      const loginBtn = document.getElementById('loginBtn');
+      const registerBtn = document.getElementById('registerBtn');
+      const loginModal = document.getElementById('loginModal');
+      if (loginBtn && loginModal) {
+        loginBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          loginModal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (registerBtn && loginModal) {
+        registerBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          const registerTab = document.querySelector('.auth-tab[data-tab="register"]');
+          if (registerTab) registerTab.click();
+          loginModal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      window.addEventListener('click', function (e) {
+        if (e.target === loginModal) {
+          loginModal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        }
+      });
+      const closeModalBtn = document.querySelector('.close-modal');
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', function () {
+          loginModal.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        });
+      }
+      const authTabs = document.querySelectorAll('.auth-tab');
+      const authForms = document.querySelectorAll('.auth-form');
+      authTabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+          const target = this.getAttribute('data-tab');
+          // Update active tab
+          authTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          // Show corresponding form
+          authForms.forEach(form => {
+            if (form.id === `${target}-form`) {
+              form.style.display = 'block';
+            } else {
+              form.style.display = 'none';
+            }
+          });
+        });
+      });
+      function showToast(type, title, message) {
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        toast.innerHTML = `
+          <div class="toast-icon">
+            ${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}
+          </div>
+          <div class="toast-content">
+            <h4 class="toast-title">${title}</h4>
+            <p class="toast-message">${message}</p>
+          </div>
+          <button class="toast-close" aria-label="Close">
+            <span class="material-icons">close</span>
+          </button>
+        `;
+        document.getElementById('toastContainer').appendChild(toast);
+        void toast.offsetWidth;
+        toast.classList.add('show');
+        const closeBtn = toast.querySelector('.toast-close');
+        closeBtn.addEventListener('click', () => {
+          toast.remove();
+        });
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => {
+            toast.remove();
+          }, 400);
+        }, 5000);
+      }
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navContainer = document.querySelector('.nav-container');
+      const body = document.body;
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function() {
+          navContainer.classList.toggle('active');
+          body.style.overflow = navContainer.classList.contains('active') ? 'hidden' : '';
+        });
+      }
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          navContainer.classList.remove('active');
+          body.style.overflow = '';
+        });
+      });
+      // Search functionality
+      const searchToggle = document.getElementById('searchToggle');
+      const searchContainer = document.querySelector('.search-container');
+      if (searchToggle && searchContainer) {
+        searchToggle.addEventListener('click', () => {
+          searchContainer.classList.toggle('active');
+          if (searchContainer.classList.contains('active')) {
+            searchContainer.querySelector('input').focus();
+          }
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container') && !e.target.closest('#searchToggle')) {
+          searchContainer?.classList.remove('active');
+        }
+      });
+      // Cart button functionality
+      const cartBtn = document.getElementById('cartBtn');
+      const cartCount = document.getElementById('cartCount');
+      // Update cart count on page load
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cartCount.textContent = cart.length;
+      }
+      // Initialize cart count
+      updateCartCount();
+      // Handle cart button click
+      if (cartBtn) {
+        cartBtn.addEventListener('click', function(e) {
+          // Check if user is logged in
+          if (!isUserLoggedIn()) {
+            e.preventDefault();
+            showLoginModal();
+            return false;
+          }
+          // If logged in, proceed to cart page (default behavior)
+          return true;
+        });
+      }
+      // Wishlist functionality - using event delegation to avoid interfering with the link
+      document.addEventListener('click', function(e) {
+        // Only handle clicks on the wishlist button
+        if (e.target.closest('#wishlistBtn')) {
+          // Don't prevent default - let the link work normally
+          // Just make sure the wishlist count is updated before navigation
+          updateWishlistCount();
+        }
+      });
+      const loginBtn = document.getElementById('loginBtn');
+      const registerBtn = document.getElementById('registerBtn');
+      const loginModal = document.getElementById('loginModal');
+      const closeModal = document.querySelector('.close-modal');
+      if (loginBtn && loginModal) {
+        loginBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          loginModal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (registerBtn && loginModal) {
+        registerBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.querySelector('.auth-tabs .tab[data-tab="register"]').click();
+          loginModal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (closeModal) {
+        closeModal.addEventListener('click', function() {
+          loginModal.style.display = 'none';
+          document.body.style.overflow = '';
+        });
+      }
+      window.addEventListener('click', function(e) {
+        if (e.target === loginModal) {
+          loginModal.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+      const tabs = document.querySelectorAll('.auth-tabs .tab');
+      const forms = document.querySelectorAll('.auth-form');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          const target = this.getAttribute('data-tab');
+          // Update active tab
+          tabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          forms.forEach(form => {
+            form.style.display = form.id === `${target}-form` ? 'block' : 'none';
+          });
+        });
+      });
+      // Form submission
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          showToast('success', 'Login Successful', 'You have been logged in successfully');
+          loginModal.style.display = 'none';
+          document.body.style.overflow = '';
+        });
+      }
+      if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          showToast('success', 'Registration Successful', 'Your account has been created');
+          document.querySelector('.auth-tabs .tab[data-tab="login"]').click();
+        });
+      }
+      // Show toast notification
+      function showToast(type, title, message) {
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        toast.innerHTML = `
+          <div class="toast-content">
+            <h4>${title}</h4>
+            <p>${message}</p>
+          </div>
+          <button class="toast-close">&times;</button>
+        `;
+        document.getElementById('toastContainer').appendChild(toast);
+        // Remove toast when close button is clicked
+        const closeBtn = toast.querySelector('.toast-close');
+        closeBtn.addEventListener('click', () => {
+          toast.remove();
+        });
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          toast.remove();
+        }, 5000);
+      }
+    });
+  </script>
+  <footer class="footer">
+    <div class="footer-searches">
+      <span class="searches-label">Popular Searches:</span>
+      <a href="#jeans" class="search-link">Jeans</a>
+      <span class="separator">|</span>
+      <a href="#jackets" class="search-link">Jackets</a>
+      <span class="separator">|</span>
+      <a href="#tshirts" class="search-link">T-shirts</a>
+      <span class="separator">|</span>
+      <a href="#shirts" class="search-link">Shirts</a>
+      <span class="separator">|</span>
+      <a href="#shorts" class="search-link">Shorts</a>
+      <span class="separator">|</span>
+      <a href="#trousers" class="search-link">Trousers</a>
+      <span class="separator">|</span>
+      <a href="#sweatshirts" class="search-link">Sweatshirts</a>
+      <span class="separator">|</span>
+      <a href="#polo-tshirts" class="search-link">Polo T-shirts</a>
+    </div>
+    <div class="footer-newsletter">
+      <h2>Join Indian Terrain Club</h2>
+      <p>Sign up to receive our newsletter and exclusive offers.</p>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="tel:+919990904222" class="footer-link">
+                <span class="material-icons footer-contact-icon">call</span>
+                +91 999-090-4222
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@indianterrain.com" class="footer-link">
+                <span class="material-icons footer-contact-icon">email</span>
+                support@indianterrain.com
+              </a>
+            </li>
+            <li>
+              <a href="#store-locator" class="footer-link">
+                <span class="material-icons footer-contact-icon">store</span>
+                Store Locator
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>About Indian Terrain</h3>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">About Us</a></li>
+            <li><a href="#investor" class="footer-link">Investor Information</a></li>
+            <li><a href="#news" class="footer-link">In the News</a></li>
+            <li><a href="#blog" class="footer-link">Blog</a></li>
+            <li><a href="#sitemap" class="footer-link">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>My Account</h3>
+          <ul class="footer-links">
+            <li><a href="#profile" class="footer-link">My Profile</a></li>
+            <li><a href="#order" class="footer-link">Order</a></li>
+            <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+            <li><a href="#track-order" class="footer-link">Track Your Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Support</h3>
+          <ul class="footer-links">
+            <li><a href="#faqs" class="footer-link">FAQs</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#returns" class="footer-link">Cancellation, Returns and Refunds</a></li>
+            <li><a href="#terms" class="footer-link">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-features">
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/delivery--v1.png" alt="Free Delivery" class="feature-icon-img">
+        <span>Free Delivery</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/return-purchase.png" alt="Easy Returns" class="feature-icon-img">
+        <span>Easy Returns</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/lock--v1.png" alt="Secure payment" class="feature-icon-img">
+        <span>Secure payment</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">©2025 Indian Terrain / All rights reserved</p>
+        <div class="footer-social">
+          <span>Follow Us:</span>
+          <a href="https://www.facebook.com/IndianTerrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/indianterrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@IndianTerrainOfficial" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/slider.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/sorting.js"></script>
+  <script>
+    // Update wishlist count on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateWishlistCount();
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Function to check if user is logged in
+      function isUserLoggedIn() {
+        return localStorage.getItem('userLoggedIn') === 'true';
+      }
+      // Function to show login modal
+      function showLoginModal() {
+        const loginModal = document.getElementById('loginModal');
+        if (loginModal) {
+          loginModal.style.display = 'flex';
+          setTimeout(() => {
+            loginModal.classList.add('active');
+          }, 10);
+          document.body.style.overflow = 'hidden';
+        } else {
+          // If login modal doesn't exist, redirect to login page
+          window.location.href = 'login.html';
+        }
+      }
+      // Handle product card clicks
+      const productCards = document.querySelectorAll('.new-product-card');
+      productCards.forEach(card => {
+        // Click on card to view details (except on buttons)
+        card.addEventListener('click', function(e) {
+          // Don't navigate if clicking the Add to Cart or Wishlist button
+          if (e.target.closest('.new-add-to-cart, .new-add-to-wishlist, .product-actions')) {
+            return;
+          }
+          // Get product details
+          const productName = card.querySelector('h3').textContent;
+          const productPrice = card.querySelector('p').textContent;
+          const productImage = card.querySelector('img').src;
+          // Calculate a discount (for demonstration, using 20% off)
+          const discount = 20; // 20% discount
+          const priceNumber = parseFloat(productPrice.replace(/[^0-9.-]+/g,""));
+          const originalPrice = (priceNumber / (1 - (discount/100))).toFixed(2);
+          // Navigate to product detail page with all required parameters
+          const url = `product-detail.html?name=${encodeURIComponent(productName)}&sale=${encodeURIComponent(productPrice)}&original=₹${originalPrice}&discount=${discount}%&image=${encodeURIComponent(productImage)}`;
+          window.location.href = url;
+        });
+        // Handle Add to Cart button
+        const addToCartBtn = card.querySelector('.new-add-to-cart');
+        if (addToCartBtn) {
+          addToCartBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            // Check if user is logged in
+            if (!isUserLoggedIn()) {
+              showLoginModal();
+              return;
+            }
+            // Get product details
+            const product = {
+              name: card.querySelector('h3').textContent,
+              image: card.querySelector('img').src,
+              originalPrice: card.querySelector('p').textContent,
+              salePrice: parseFloat(card.querySelector('p').textContent.replace(/[^0-9.-]+/g,"")),
+              discount: '0%',
+              size: 'M',
+              quantity: 1
+            };
+            console.log('Adding to cart:', product);
+            // Add to cart
+            addToCart(product);
+            // Show success message
+            showToast('Added to Cart', `${product.name} has been added to your cart`);
+          });
+        }
+        // Handle Wishlist button
+        const wishlistBtn = card.querySelector('.new-add-to-wishlist');
+        if (wishlistBtn) {
+          wishlistBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (!isUserLoggedIn()) {
+              showLoginModal();
+              return;
+            }
+            // Get product details
+            const product = {
+              name: card.querySelector('h3').textContent,
+              image: card.querySelector('img').src,
+              originalPrice: card.querySelector('p').textContent,
+              salePrice: card.querySelector('p').textContent.replace(/[^0-9.-]+/g,""),
+              discount: '0%',
+              size: 'M' // Default size
+            };
+            // Add to wishlist
+            const added = addToWishlist(product);
+            if (added) {
+              const icon = this.querySelector('.material-icons');
+              if (icon) {
+                icon.textContent = 'favorite';
+                this.style.borderColor = '#ff6b35';
+                this.style.background = '#ff6b35';
+                this.style.color = 'white';
+                showToast('Added to Wishlist', `${product.name} has been added to your wishlist`);
+              }
+            }
+          });
+        }
+      });
+      // Function to show toast notification
+      function showToast(title, message, type = 'success') {
+        // Skip showing login success message
+        if (title.toLowerCase().includes('login') && type === 'success') {
+          return;
+        }
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+          <div class="toast-content">
+            <span class="toast-title">${title}</span>
+            <span class="toast-message">${message}</span>
+          </div>
+          <button class="toast-close">×</button>
+        `;
+        const container = document.getElementById('toastContainer') || document.body;
+        container.appendChild(toast);
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+          toast.classList.add('show');
+          setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+          }, 3000);
+        }, 100);
+        // Close button
+        const closeBtn = toast.querySelector('.toast-close');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

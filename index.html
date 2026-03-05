@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Terrain - Men's Fashion Clothing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    h1,h2,h3,h4,h5,h6,
+    .brand-title,
+    .announcement-bar,
+    .main-header .logo img + .brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+    }
+  </style>
+  <style>
+    .footer,
+    .footer h1, .footer h2, .footer h3, .footer h4, .footer h5, .footer h6,
+    .footer-newsletter h2,
+    .footer-column h3,
+    .footer-searches .searches-label,
+    .footer-bottom .copyright {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+    }
+    .footer {
+      background-color: #cbb588;
+      color: #333;
+    }
+    .logout-modal {
+      animation: slideDown 0.3s ease-out;
+    }
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .logout-icon {
+      animation: rotateIn 0.5s ease-out;
+    }
+    @keyframes rotateIn {
+      from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+      }
+    }
+  </style>
+  <style>
+    .toast-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transform: translateX(400px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      min-width: 300px;
+    }
+    .toast-notification.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    .toast-icon {
+      font-size: 32px;
+      animation: bounceIn 0.6s;
+    }
+    .toast-content {
+      flex: 1;
+    }
+    .toast-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+    }
+    .toast-message {
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      margin: 0;
+      opacity: 0.9;
+    }
+    .toast-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .toast-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .toast-notification.success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    .toast-notification.error {
+      background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    }
+    .toast-notification.info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer"></div>
+  <div class="announcement-bar">
+    Diwali Sale: Additional 15% OFF on order of ₹2999 or above
+  </div>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.png" alt="Indian Terrain">
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-bar">
+    <div class="nav-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span class="material-icons">menu</span>
+      </button>
+      <button class="search-toggle" id="searchToggle" aria-label="Search">
+        <span class="material-icons">search</span>
+      </button>
+      <nav class="main-nav">
+        <div class="nav-search" id="navSearch">
+          <input type="text" class="search-input" placeholder="Search products...">
+          <button class="search-button" type="button" aria-label="Search">
+            <span class="material-icons">search</span>
+          </button>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="new-arrivals.html" class="nav-link">NEW ARRIVALS</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="shirts.html" class="nav-link">SHIRTS</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="shirts.html?category=printed" class="dropdown-link">Printed Shirts</a></li>
+                <li><a href="shirts.html?category=solid" class="dropdown-link">Solid Shirts</a></li>
+                <li><a href="shirts.html?category=checked" class="dropdown-link">Checked Shirts</a></li>
+                <li><a href="shirts.html?category=striped" class="dropdown-link">Striped Shirts</a></li>
+                <li><a href="shirts.html?category=linen" class="dropdown-link">Linen Shirts</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_shirts.jpg" alt="Shirts Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="bottomwear.html" class="nav-link">BOTTOM WEAR</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#shorts" class="dropdown-link">Shorts</a></li>
+                <li><a href="#joggers" class="dropdown-link">Joggers</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_bottomwear.jpg" alt="Bottom Wear Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="winter-wear.html" class="nav-link">WINTERWEAR</a>
+          </li>
+          <li class="nav-item">
+            <a href="#plus-size" class="nav-link">PLUS SIZE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#winter-sale" class="nav-link">WINTER SALE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#winter-sale-collection" class="dropdown-link">Winter Sale Collection</a></li>
+                <li><a href="#festive-sale-t-shirts" class="dropdown-link">Festive Sale T-shirts</a></li>
+                <li><a href="#festive-sale-jeans" class="dropdown-link">Festive Sale Jeans</a></li>
+                <li><a href="#festive-sale-trousers" class="dropdown-link">Festive Sale Trousers</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <span class="material-icons" aria-hidden="true">favorite_border</span>
+          <span class="wishlist-badge" id="wishlistCount">0</span>
+        </a>
+        <button class="icon-btn" id="accountBtn" aria-label="Account" style="display: flex;">
+          <span class="material-icons" aria-hidden="true">person_outline</span>
+        </button>
+        <button class="icon-btn" id="logoutBtn" aria-label="Logout" style="display: none;">
+          <span class="material-icons" aria-hidden="true">logout</span>
+        </button>
+        <a href="cart.html" class="icon-btn" id="cartBtn" aria-label="Cart">
+          <span class="material-icons" aria-hidden="true">shopping_cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <section class="hero-slider">
+    <div class="slider-container">
+      <div class="slides-wrapper">
+        <div class="slide active">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://www.indianterrain.com/cdn/shop/files/Weekend-phone.jpg?v=1762521762&width=1100">
+            <img style="width: 100vw; " src="https://www.indianterrain.com/cdn/shop/files/weekend-desk.jpg?v=1762521734&width=3000" alt="Weekend Collection">
+          </picture>
+        </div>
+        <div class="slide">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://www.indianterrain.com/cdn/shop/files/Polos-mob-kk-22102025_11zon.jpg?v=1762937441&width=750">
+            <img style="width: 100vw;" src="https://www.indianterrain.com/cdn/shop/files/Polos-desk-kk-22102025_11zon.jpg?v=1762937441&width=3400" alt="Polos Collection">
+          </picture>
+        </div>
+        <div class="slide">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://www.indianterrain.com/cdn/shop/files/winterwear-all-new-mob_23102025_11zon.jpg?v=1762937441&width=750">
+            <img style="width: 100vw;" src="https://www.indianterrain.com/cdn/shop/files/layer_desk_24102025_11zon.jpg?v=1762937441&width=3400" alt="Winterwear Collection">
+          </picture>
+        </div>
+        <div class="slide">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://www.indianterrain.com/cdn/shop/files/corduroy-25-mob-10112025_11zon.jpg?v=1762937440&width=750">
+            <img style="width: 100vw;" src="https://www.indianterrain.com/cdn/shop/files/corduroy-25-desk-10112025_11zon.jpg?v=1762937441&width=3400" alt="Corduroy Collection">
+          </picture>
+        </div>
+        <div class="slide">
+          <picture>
+            <source media="(max-width: 767px)" srcset="https://www.indianterrain.com/cdn/shop/files/Denims-kk-new-mob_23102025_11zon.jpg?v=1762937441&width=750">
+            <img style="width: 100vw;" src="https://www.indianterrain.com/cdn/shop/files/New-denims-kk-desk_23102025_11zon.jpg?v=1762937441&width=3400" alt="Denim Collection">
+          </picture>
+        </div>
+      </div>
+      <button class="slider-arrow slider-arrow-left" aria-label="Previous slide">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="slider-arrow slider-arrow-right" aria-label="Next slide">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <div class="slider-dots"></div>
+    </div>
+    <div class="welcome-banner">
+      <picture>
+        <source media="(max-width: 767px)" srcset="https://www.indianterrain.com/cdn/shop/files/Welcome_banner_phone_05082025-min_11zon.jpg?v=1762937441&width=1100">
+        <img src="https://www.indianterrain.com/cdn/shop/files/welcome-banner-updated-desk-13082025.jpg?v=1755061886" alt="Welcome to Indian Terrain" style="width: 100%; height: auto; display: block;">
+      </picture>
+    </div>
+  </section>
+  <section class="shop-by-category">
+    <h2 class="category-heading">Shop By Category</h2>
+    <div class="category-grid">
+      <a href="#shirts" class="category-card">
+        <div class="category-image">
+          <img src="https://www.indianterrain.com/cdn/shop/files/Shirts_cat_20082025-min.webp?v=1759832345&width=600" alt="Shirts">
+        </div>
+        <h3 class="category-title">SHIRTS</h3>
+      </a>
+      <a href="#tshirts" class="category-card">
+        <div class="category-image">
+          <img src="https://www.indianterrain.com/cdn/shop/files/T-shirts_cat_20082025-min.webp?v=1759832344&width=600" alt="T-Shirts">
+        </div>
+        <h3 class="category-title">T-SHIRTS</h3>
+      </a>
+      <a href="#trousers" class="category-card">
+        <div class="category-image">
+          <img src="https://www.indianterrain.com/cdn/shop/files/Trousers_cat_20082025-min.webp?v=1759832344&width=600" alt="Trousers">
+        </div>
+        <h3 class="category-title">TROUSERS</h3>
+      </a>
+      <a href="#denims" class="category-card">
+        <div class="category-image">
+          <img src="https://www.indianterrain.com/cdn/shop/files/Denims_cat_20082025-min.webp?v=1759832345&width=600" alt="Denims">
+        </div>
+        <h3 class="category-title">DENIMS</h3>
+      </a>
+    </div>
+  </section>
+  <section class="instagram-feed">
+    <h2 class="instagram-handle">@indianterrainofficial</h2>
+    <div class="instagram-divider"></div>
+    <div class="instagram-scroll-container" id="instagramScroll">
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_vf90c5gk0p3rgh9jiq6ybp34.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">Kunal Kapoor brings alive the...</p>
+        </div>
+      </div>
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_n8jiq5flcl99jnu4qlpi9egd.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">Kunal Kapoor brings effortless...</p>
+        </div>
+      </div>
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1564859228273-274232fdb516?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_nri343zteztpxumubhtum824.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">One shirt. Three ways. Endless...</p>
+        </div>
+      </div>
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1622445272461-c6580cab8755?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_miyk5ci63ktdzo0un38lr61s.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">Style isn't just what you wear...</p>
+        </div>
+      </div>
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1598032895397-2d5b6749543f?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_z6ja0m5byole7zf6y9oxzjgp.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">From checks that charm to prin...</p>
+        </div>
+      </div>
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_dybomgkf4ygvp9opz7g1ihhr.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">Smart men's comfort. Elevate y...</p>
+        </div>
+      </div>
+      <div class="instagram-card">
+        <div class="instagram-video">
+          <video class="instagram-video-element" loop muted playsinline poster="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&q=80">
+            <source src="https://www.indianterrain.com/cdn/shop/files/quinn_dfgcor1tg28xis8bz5njxq4r.mp4#t=0.1" type="video/mp4">
+          </video>
+          <p class="instagram-caption">Three misfits, one UNI...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="flying-shelf-section">
+    <h2 class="flying-shelf-heading">Flying Off The Shelf</h2>
+    <div class="flying-shelf-container">
+      <button class="shelf-arrow shelf-arrow-left" aria-label="Previous products">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="shelf-products-wrapper">
+        <div class="shelf-products-track">
+          <div class="shelf-product-card" data-product-index="0">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMSH05398LS-Burgundy_02.jpg?v=1741240019&width=700" alt="Men Solid Full Sleeve Cotton Stretch Shirt">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN SOLID FULL SLEEVE COTTON STRETCH S...</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹2,999.00</span>
+                <span class="shelf-sale-price">₹2,155.00</span>
+                <span class="shelf-discount-badge">6%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="1">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01759-Khaki_01_49ce0df3-03f2-4a49-994a-51c1d1e85486.jpg?v=1721816584&width=700" alt="Men Brooklyn Fit Cotton Stretch Trousers">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN BROOKLYN FIT COTTON STRETCH TROU...</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹1,799.00</span>
+                <span class="shelf-sale-price">₹843.00</span>
+                <span class="shelf-discount-badge">53%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="2">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01758-Charcoal_02_415eee42-11c8-47cc-9fe6-00fc881ee002.jpg?v=1721816557&width=700" alt="Men Brooklyn Fit Cotton Stretch Trousers">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN BROOKLYN FIT COTTON STRETCH TROU...</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹1,999.00</span>
+                <span class="shelf-sale-price">₹937.00</span>
+                <span class="shelf-discount-badge">53%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="3">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMSH04794LS-Blue_02.jpg?v=1707614821&width=700" alt="Men Solid Full Sleeve Cotton Shirt">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN SOLID FULL SLEEVE COTTON SHIRT</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹2,799.00</span>
+                <span class="shelf-sale-price">₹1,399.00</span>
+                <span class="shelf-discount-badge">50%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="4">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMSH05399LS-Aqua_01.jpg?v=1707619231&width=700" alt="Men Solid Full Sleeve Cotton Stretch Shirt">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN SOLID FULL SLEEVE COTTON STRETCH S...</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹2,999.00</span>
+                <span class="shelf-sale-price">₹2,155.00</span>
+                <span class="shelf-discount-badge">6%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="5">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01170-Black_01.jpg?v=1707629830&width=700" alt="Men Brooklyn Fit Cotton Stretch Trousers">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN BROOKLYN FIT COTTON STRETCH TROU...</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹1,799.00</span>
+                <span class="shelf-sale-price">₹843.00</span>
+                <span class="shelf-discount-badge">53%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="6">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01138-Black_01_0eb27e48-3904-4521-98d7-f6c8ba4fdbd7.jpg?v=1718950408&width=700" alt="Men Brooklyn Fit Cotton Stretch Trousers">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN BROOKLYN FIT COTTON STRETCH TROU...</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹1,999.00</span>
+                <span class="shelf-sale-price">₹937.00</span>
+                <span class="shelf-discount-badge">53%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <button class="shelf-add-to-cart-btn">Add to Cart</button>
+            </div>
+          </div>
+          <div class="shelf-product-card" data-product-index="7">
+            <div class="shelf-product-image">
+              <img src="https://www.indianterrain.com/cdn/shop/files/ITMSO00249_Darkgrey_01.jpg?v=1707624264&width=700" alt="Men Solid Full Sleeve Cotton Shirt">
+            </div>
+            <div class="shelf-product-info">
+              <h3 class="shelf-product-name">MEN SOLID FULL SLEEVE COTTON SHIRT</h3>
+              <div class="shelf-product-pricing">
+                <span class="shelf-original-price">₹2,799.00</span>
+                <span class="shelf-sale-price">₹1,399.00</span>
+                <span class="shelf-discount-badge">50%</span>
+              </div>
+              <p class="shelf-extra-discount">Save additional 6.25% GST on MRP</p>
+              <div class="shelf-product-actions">
+                <button class="shelf-add-to-cart-btn">Add to Cart</button>
+                <button class="shelf-add-to-wishlist-btn" title="Add to Wishlist">
+                  <span class="material-icons">favorite_border</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="shelf-arrow shelf-arrow-right" aria-label="Next products">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </section>
+  <section class="shirts-showcase">
+    <div class="showcase-container">
+      <div class="showcase-image">
+        <picture>
+          <source media="(max-width: 768px)" srcset="https://www.indianterrain.com/cdn/shop/files/shirts-mob-kk_03092025-min.jpg?v=1759832258&width=1500">
+          <img src="https://www.indianterrain.com/cdn/shop/files/shirts-desk-kk_03092025.jpg?v=1756891470&width=1500" alt="Premium Shirts Collection" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="fair-trade-section">
+    <div class="fair-trade-container">
+      <div class="fair-trade-image">
+        <picture>
+          <source media="(max-width: 768px)" srcset="https://www.indianterrain.com/cdn/shop/files/Fairtrade-mob-updated_22082025-min.webp?v=1759832279&width=1780">
+          <img src="https://www.indianterrain.com/cdn/shop/files/Fair_Trade_Web_updated_4_22082025.jpg?v=1755858835&width=1500" alt="Fair Trade Collection" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="denims-section">
+    <div class="denims-container">
+      <div class="denims-image">
+        <picture>
+          <source media="(max-width: 768px)" srcset="https://www.indianterrain.com/cdn/shop/files/Denims-mob-kk_03092025-min.jpg?v=1759832305&width=1500">
+          <img src="https://www.indianterrain.com/cdn/shop/files/kk-denims-desk-updated_03092025.jpg?v=1756891471&width=1500" alt="Denims Collection" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="virtual-trial-section">
+    <div class="virtual-trial-container">
+      <div class="virtual-trial-image">
+        <picture>
+          <source media="(max-width: 768px)" srcset="https://www.indianterrain.com/cdn/shop/files/vtrial_mobile_20082025.png?v=1755692510&width=1500">
+          <img src="https://www.indianterrain.com/cdn/shop/files/VTRIAL_ROOM_20082025.png?v=1755692510&width=1500" alt="Virtual Trial Room" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="diwali-banner-section">
+    <div class="diwali-banner-container">
+      <div class="diwali-banner-image">
+        <picture>
+          <source media="(max-width: 768px)" srcset="https://www.indianterrain.com/cdn/shop/files/Diwali-down-banner-mob_07102025.jpg?v=1759816053&width=1500">
+          <img src="https://www.indianterrain.com/cdn/shop/files/Diwali-down-banner-desk_07102025.jpg?v=1759816052&width=1500" alt="Diwali Collection" loading="lazy">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section class="look-best-section">
+    <div class="look-best-container">
+      <h2 class="look-best-heading">Look Your Best In</h2>
+      <div class="category-tabs">
+        <button class="tab-btn active" data-category="shirts">SHIRTS</button>
+        <button class="tab-btn" data-category="bottom-wear">BOTTOM WEAR</button>
+        <button class="tab-btn" data-category="t-shirts">T-SHIRTS</button>
+        <button class="tab-btn" data-category="layers">LAYERS</button>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Shirts_cat_11feb25_1.jpg?v=1739272262&width=800" alt="Shirts Category" loading="lazy">
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://www.indianterrain.com/cdn/shop/files/hp_printed_shirts.jpg?v=1731655487&width=800" alt="Printed Shirts" loading="lazy">
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://www.indianterrain.com/cdn/shop/files/stripped-shirts-20feb25.jpg?v=1740055500&width=800" alt="Striped Shirts" loading="lazy">
+          </div>
+        </div>
+        <div class="product-card">  
+          <div class="product-image">
+            <img src="https://www.indianterrain.com/cdn/shop/files/hp_Solid_Shirts.jpg?v=1731662742&width=800" alt="Striped Shirts" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="18,15 12,9 6,15"></polyline>
+    </svg>
+  </button>
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-container">
+      <div class="modal-left">
+        <div class="modal-logo">
+          <img src="images/logo/logo.png" alt="Indian Terrain" class="modal-logo-img">
+        </div>
+        <h3 class="modal-tagline">Click. Pick. Shop. Repeat.</h3>
+        <div class="modal-features">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="28" fill="white"/>
+                <circle cx="28" cy="28" r="20" fill="#FFE5E5"/>
+                <path d="M28 15C20.82 15 15 20.82 15 28C15 35.18 20.82 41 28 41C35.18 41 41 35.18 41 28C41 20.82 35.18 15 28 15Z" fill="#FF6B6B"/>
+                <path d="M24 28L26.5 30.5L32 25" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="24" r="2" fill="#FF8787"/>
+                <circle cx="34" cy="24" r="2" fill="#FF8787"/>
+                <path d="M22 32C22 32 24 34 28 34C32 34 34 32 34 32" stroke="#FF4444" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Fast hassle free shopping</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="28" fill="white"/>
+                <circle cx="28" cy="28" r="20" fill="#FFE5E5"/>
+                <path d="M28 15C20.82 15 15 20.82 15 28C15 35.18 20.82 41 28 41C35.18 41 41 35.18 41 28C41 20.82 35.18 15 28 15Z" fill="#FF6B6B"/>
+                <circle cx="23" cy="25" r="2" fill="white"/>
+                <circle cx="33" cy="25" r="2" fill="white"/>
+                <path d="M22 31C22 31 24 33 28 33C32 33 34 31 34 31" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 22C20 22 22 20 24 20" stroke="#FF4444" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M36 22C36 22 34 20 32 20" stroke="#FF4444" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Explore NEW drops</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="28" fill="white"/>
+                <circle cx="28" cy="28" r="20" fill="#E3F2FF"/>
+                <path d="M28 15C20.82 15 15 20.82 15 28C15 35.18 20.82 41 28 41C35.18 41 41 35.18 41 28C41 20.82 35.18 15 28 15Z" fill="#4A9EFF"/>
+                <circle cx="28" cy="24" r="4" fill="white"/>
+                <path d="M20 35C20 31 23 28 28 28C33 28 36 31 36 35" fill="white"/>
+                <path d="M24 26L25 25" stroke="#4A9EFF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M32 26L31 25" stroke="#4A9EFF" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>100% secure & spam free</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <button class="modal-close" id="closeModal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="login-form">
+          <h2>Login with Email</h2>
+          <form id="loginForm" onsubmit="return false;">
+            <div class="email-input-group">
+              <input type="email" class="email-input" placeholder="Email address" id="emailInput" required autocomplete="email">
+            </div>
+            <div class="password-input-group">
+              <input type="password" class="password-input" placeholder="Password" id="passwordInput" required autocomplete="current-password">
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="offersCheckbox" checked>
+              <label for="offersCheckbox">Subscribe to our newsletter</label>
+            </div>
+            <button type="button" class="login-btn" id="loginBtn">
+              <span>Login with</span>
+              <span style="font-style: italic; margin-left: 4px;">Email</span>
+            </button>
+            <p class="privacy-text">
+              By Proceeding, I agree to my data being processed as per our <a href="#" class="privacy-link">Privacy Policy</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="loginSuccessModal">
+    <div class="modal-container success-modal">
+      <div class="success-content">
+        <div class="success-icon">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22,4 12,14.01 9,11.01"></polyline>
+          </svg>
+        </div>
+        <h2>Login Successful!</h2>
+        <p>Welcome back! You have been successfully logged in to your Indian Terrain account.</p>
+        <button class="success-btn" id="continueBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="logoutModal" style="display: none;">
+    <div class="modal-container success-modal">
+      <div class="success-content">
+        <div class="success-icon">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 17l-4 4-4-4"></path>
+            <path d="M12 21V7"></path>
+            <path d="M20 7h-4a4 4 0 0 0-4-4h0a4 4 0 0 0-4 4H4"></path>
+          </svg>
+        </div>
+        <h2>Logout</h2>
+        <p>Are you sure you want to sign out of your account?</p>
+        <div class="logout-actions">
+          <button id="cancelLogoutBtn" class="btn-secondary">Cancel</button>
+          <button id="confirmLogoutBtn" class="btn-primary">
+            <span class="material-icons" style="font-size: 18px; margin-right: 8px;">logout</span>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .success-modal {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+    .success-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(25, 46, 75, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+    .success-icon svg {
+      width: 50px;
+      height: 50px;
+      color: var(--header-navy);
+    }
+    .success-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--header-navy);
+      margin-bottom: 15px;
+    }
+    .success-content p {
+      color: var(--text-gray);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      max-width: 80%;
+    }
+    .logout-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 12px 30px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 140px;
+    }
+    .btn-primary {
+      background: var(--header-navy);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #0f1f3d;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(25, 46, 75, 0.2);
+    }
+    .btn-secondary {
+      background: #f5f5f5;
+      color: var(--text-gray);
+      border: 1px solid #ddd;
+    }
+    .btn-secondary:hover {
+      background: #e8e8e8;
+    }
+  </style>
+  <footer class="footer">
+    <div class="footer-searches">
+      <span class="searches-label">Popular Searches:</span>
+      <a href="#jeans" class="search-link">Jeans</a>
+      <span class="separator">|</span>
+      <a href="#jackets" class="search-link">Jackets</a>
+      <span class="separator">|</span>
+      <a href="#tshirts" class="search-link">T-shirts</a>
+      <span class="separator">|</span>
+      <a href="#shirts" class="search-link">Shirts</a>
+      <span class="separator">|</span>
+      <a href="#shorts" class="search-link">Shorts</a>
+      <span class="separator">|</span>
+      <a href="#trousers" class="search-link">Trousers</a>
+      <span class="separator">|</span>
+      <a href="#sweatshirts" class="search-link">Sweatshirts</a>
+      <span class="separator">|</span>
+      <a href="#polo-tshirts" class="search-link">Polo T-shirts</a>
+    </div>
+    <div class="footer-newsletter">
+      <h2>Join Indian Terrain Club</h2>
+      <p>Sign up to receive our newsletter and exclusive offers.</p>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="tel:+919990904222" class="footer-link">
+                <span class="material-icons footer-contact-icon">call</span>
+                +91 999-090-4222
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@indianterrain.com" class="footer-link">
+                <span class="material-icons footer-contact-icon">email</span>
+                support@indianterrain.com
+              </a>
+            </li>
+            <li>
+              <a href="#store-locator" class="footer-link">
+                <span class="material-icons footer-contact-icon">store</span>
+                Store Locator
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>About Indian Terrain</h3>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">About Us</a></li>
+            <li><a href="#investor" class="footer-link">Investor Information</a></li>
+            <li><a href="#news" class="footer-link">In the News</a></li>
+            <li><a href="#blog" class="footer-link">Blog</a></li>
+            <li><a href="#sitemap" class="footer-link">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>My Account</h3>
+          <ul class="footer-links">
+            <li><a href="#profile" class="footer-link">My Profile</a></li>
+            <li><a href="#order" class="footer-link">Order</a></li>
+            <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+            <li><a href="#track-order" class="footer-link">Track Your Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Support</h3>
+          <ul class="footer-links">
+            <li><a href="#faqs" class="footer-link">FAQs</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#returns" class="footer-link">Cancellation, Returns and Refunds</a></li>
+            <li><a href="#terms" class="footer-link">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-features">
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/delivery--v1.png" alt="Free Delivery" class="feature-icon-img">
+        <span>Free Delivery</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/return-purchase.png" alt="Easy Returns" class="feature-icon-img">
+        <span>Easy Returns</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/lock--v1.png" alt="Secure payment" class="feature-icon-img">
+        <span>Secure payment</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">©2025 Indian Terrain / All rights reserved</p>
+        <div class="footer-social">
+          <span>Follow Us:</span>
+          <a href="https://www.facebook.com/IndianTerrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/indianterrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@IndianTerrainOfficial" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/slider.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

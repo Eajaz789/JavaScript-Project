@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation - Indian Terrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material-icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Roboto', sans-serif;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .confirmation-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .confirmation-icon {
+      width: 100px;
+      height: 100px;
+      background-color: #4caf50;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+    }
+
+    .confirmation-icon svg {
+      width: 50px;
+      height: 50px;
+      color: white;
+    }
+
+    .confirmation-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #192e4b;
+      margin-bottom: 20px;
+    }
+
+    .confirmation-subtitle {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .order-details {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      padding: 30px;
+      margin: 40px 0;
+      text-align: left;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .order-value {
+      color: #192e4b;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #192e4b;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background: #0f1e36;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #192e4b;
+      color: #192e4b;
+    }
+
+    .btn-outline:hover {
+      background: rgba(25, 46, 75, 0.05);
+    }
+
+    .order-number {
+      font-size: 20px;
+      color: #192e4b;
+      font-weight: 600;
+      margin: 15px 0;
+    }
+
+    .shipping-address, .billing-address {
+      margin-top: 30px;
+    }
+
+    .address-title {
+      font-weight: 600;
+      color: #192e4b;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .confirmation-title {
+        font-size: 28px;
+      }
+      
+      .confirmation-subtitle {
+        font-size: 16px;
+      }
+      
+      .order-details {
+        padding: 20px;
+      }
+      
+      .order-row {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer"></div>
+  
+  <!-- Header will be loaded here -->
+  
+  <div class="confirmation-container">
+    <div class="confirmation-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+    </div>
+    
+    <h1 class="confirmation-title">Thank You for Your Order!</h1>
+    <p class="confirmation-subtitle">Your order has been placed successfully. We've sent a confirmation email to <strong>john.doe@example.com</strong> with all the details.</p>
+    
+    <div class="order-number">Order #123456</div>
+    
+    <div class="order-details">
+      <div class="order-row">
+        <span class="order-label">Order Date:</span>
+        <span class="order-value">November 26, 2025</span>
+      </div>
+      <div class="order-row">
+        <span class="order-label">Total Amount:</span>
+        <span class="order-value">₹3,499.00</span>
+      </div>
+      <div class="order-row">
+        <span class="order-label">Payment Method:</span>
+        <span class="order-value">Credit Card (•••• •••• •••• 4242)</span>
+      </div>
+      <div class="order-row">
+        <span class="order-label">Expected Delivery:</span>
+        <span class="order-value">December 2, 2025</span>
+      </div>
+    </div>
+    
+    <div class="shipping-address">
+      <div class="address-title">Shipping Address</div>
+      <p>
+        John Doe<br>
+        123 Main Street<br>
+        Apartment 4B<br>
+        Mumbai, Maharashtra 400001<br>
+        India<br>
+        Phone: +91 98765 43210
+      </p>
+    </div>
+    
+    <div class="billing-address">
+      <div class="address-title">Billing Address</div>
+      <p>Same as shipping address</p>
+    </div>
+    
+    <div style="margin-top: 40px;">
+      <a href="index.html" class="btn">Continue Shopping</a>
+      <a href="#" class="btn btn-outline">Track Order</a>
+    </div>
+  </div>
+  
+  <!-- Footer will be loaded here -->
+  
+  <script>
+    // Clear cart when order is confirmed
+    document.addEventListener('DOMContentLoaded', function() {
+      // Clear the cart from localStorage
+      localStorage.setItem('cart', JSON.stringify([]));
+      
+      // Update cart count in the header
+      const cartCountElements = document.querySelectorAll('.cart-count');
+      cartCountElements.forEach(element => {
+        element.textContent = '0';
+      });
+      
+      // Load header and footer
+      fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+          document.body.insertAdjacentHTML('afterbegin', data);
+        });
+      
+      fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+          document.body.insertAdjacentHTML('beforeend', data);
+        });
+    });
+    
+    // You can add any JavaScript functionality here if needed
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set current date for order
+      const now = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      document.querySelector('.order-row:nth-child(1) .order-value').textContent = now.toLocaleDateString('en-IN', options);
+      
+      // Set expected delivery date (5 days from now)
+      const deliveryDate = new Date(now);
+      deliveryDate.setDate(now.getDate() + 5);
+      document.querySelector('.order-row:nth-child(4) .order-value').textContent = deliveryDate.toLocaleDateString('en-IN', options);
+    });
+  </script>
+</body>
+</html>

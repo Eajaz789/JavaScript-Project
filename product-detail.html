@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Indian Terrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    h1,h2,h3,h4,h5,h6,
+    .brand-title,
+    .announcement-bar,
+    .main-header .logo img + .brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+    }
+    .footer,
+    .footer h1, .footer h2, .footer h3, .footer h4, .footer h5, .footer h6,
+    .footer-newsletter h2,
+    .footer-column h3,
+    .footer-searches .searches-label,
+    .footer-bottom .copyright {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+    }
+    .footer {
+      background-color: #cbb588;
+      color: #333;
+    }
+    .logout-modal {
+      animation: slideDown 0.3s ease-out;
+    }
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .logout-icon {
+      animation: rotateIn 0.5s ease-out;
+    }
+    @keyframes rotateIn {
+      from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+      }
+    }
+    .toast-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transform: translateX(400px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      min-width: 300px;
+    }
+    .toast-notification.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    .toast-icon {
+      font-size: 32px;
+      animation: bounceIn 0.6s;
+    }
+    .toast-content {
+      flex: 1;
+    }
+    .toast-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 5px 0;
+    }
+    .toast-message {
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      margin: 0;
+      opacity: 0.9;
+    }
+    .toast-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .toast-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .toast-notification.success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    .toast-notification.error {
+      background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    }
+    .toast-notification.info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    h1,h2,h3,h4,h5,h6,
+    .brand-title,
+    .announcement-bar,
+    .main-header .logo img + .brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+    }
+    .footer,
+    .footer h1, .footer h2, .footer h3, .footer h4, .footer h5, .footer h6,
+    .footer-newsletter h2,
+    .footer-column h3,
+    .footer-searches .searches-label,
+    .footer-bottom .copyright {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+    }
+    .footer {
+      background-color: #cbb588;
+      color: #333;
+    }
+    .logout-modal {
+      animation: slideDown 0.3s ease-out;
+    }
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .logout-icon {
+      animation: rotateIn 0.5s ease-out;
+    }
+    @keyframes rotateIn {
+      from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+      }
+    }
+    .toast-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transform: translateX(400px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      min-width: 300px;
+    }
+    .toast-notification.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    .toast-notification.info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .product-detail-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    .product-images {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .main-product-image {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    .main-product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .product-detail-name {
+      font-family: 'Roboto', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: #000;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.4;
+    }
+    .product-detail-pricing {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .product-detail-original-price {
+      font-family: 'Roboto', sans-serif;
+      font-size: 24px;
+      color: #999;
+      text-decoration: line-through;
+    }
+    .product-detail-sale-price {
+      font-family: 'Roboto', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #000;
+    }
+    .product-detail-discount-badge {
+      background: #ff6b35;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+    .product-detail-extra-discount {
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      color: #28a745;
+      margin: 0;
+      font-weight: 500;
+    }
+    .product-divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 10px 0;
+    }
+    .product-description {
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .product-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .product-features li {
+      font-family: 'Roboto', sans-serif;
+      font-size: 15px;
+      color: #666;
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+    }
+    .product-features li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #28a745;
+      font-weight: bold;
+    }
+    .size-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .size-selector-label {
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+    }
+    .size-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .size-option {
+      padding: 10px 20px;
+      border: 2px solid #e8e8e8;
+      background: #fff;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .size-option:hover {
+      border-color: #000;
+    }
+    .size-option.selected {
+      border-color: #000;
+      background: #000;
+      color: #fff;
+    }
+    .product-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .add-to-cart-btn,
+    .add-to-wishlist-btn {
+      flex: 1;
+      padding: 16px 30px;
+      border: none;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .add-to-cart-btn {
+      background: #000;
+      color: #fff;
+    }
+    .add-to-cart-btn:hover {
+      background: #333;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .add-to-wishlist-btn {
+      background: #fff;
+      color: #000;
+      border: 2px solid #000;
+    }
+    .add-to-wishlist-btn:hover {
+      background: #000;
+      color: #fff;
+    }
+    @media (max-width: 992px) {
+      .product-detail-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 30px 20px;
+      }
+      .product-detail-name {
+        font-size: 24px;
+      }
+      .product-detail-sale-price {
+        font-size: 28px;
+      }
+    }
+    @media (max-width: 768px) {
+      .product-detail-container {
+        padding: 20px 15px;
+        gap: 30px;
+      }
+      .product-detail-name {
+        font-size: 20px;
+      }
+      .product-detail-sale-price {
+        font-size: 24px;
+      }
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer"></div>
+  <div class="announcement-bar">
+    Diwali Sale: Additional 15% OFF on order of ₹2999 or above
+  </div>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.png" alt="Indian Terrain">
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-bar">
+    <div class="nav-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span class="material-icons">menu</span>
+      </button>
+      <button class="search-toggle" id="searchToggle" aria-label="Search">
+        <span class="material-icons">search</span>
+      </button>
+      <nav class="main-nav">
+        <div class="nav-search" id="navSearch">
+          <input type="text" class="search-input" placeholder="Search products...">
+          <button class="search-button" type="button" aria-label="Search">
+            <span class="material-icons">search</span>
+          </button>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="new-arrivals.html" class="nav-link">NEW ARRIVALS</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="shirts.html" class="nav-link">SHIRTS</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="shirts.html?category=printed" class="dropdown-link">Printed Shirts</a></li>
+                <li><a href="shirts.html?category=solid" class="dropdown-link">Solid Shirts</a></li>
+                <li><a href="shirts.html?category=checked" class="dropdown-link">Checked Shirts</a></li>
+                <li><a href="shirts.html?category=striped" class="dropdown-link">Striped Shirts</a></li>
+                <li><a href="shirts.html?category=linen" class="dropdown-link">Linen Shirts</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_shirts.jpg" alt="Shirts Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#bottom-wear" class="nav-link">BOTTOM WEAR</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#shorts" class="dropdown-link">Shorts</a></li>
+                <li><a href="#joggers" class="dropdown-link">Joggers</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_bottomwear.jpg" alt="Bottom Wear Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#festive-edit" class="nav-link">FESTIVE EDIT</a>
+          </li>
+          <li class="nav-item">
+            <a href="#plus-size" class="nav-link">PLUS SIZE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#festive-sale" class="nav-link">FESTIVE SALE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#festive-sale-shirts" class="dropdown-link">Festive Sale Shirts</a></li>
+                <li><a href="#festive-sale-t-shirts" class="dropdown-link">Festive Sale T-shirts</a></li>
+                <li><a href="#festive-sale-jeans" class="dropdown-link">Festive Sale Jeans</a></li>
+                <li><a href="#festive-sale-trousers" class="dropdown-link">Festive Sale Trousers</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <span class="material-icons" aria-hidden="true">favorite_border</span>
+          <span class="wishlist-badge" id="wishlistCount">0</span>
+        </a>
+        <button class="icon-btn" id="accountBtn" aria-label="Account" style="display: flex;">
+          <span class="material-icons" aria-hidden="true">person_outline</span>
+        </button>
+        <button class="icon-btn" id="logoutBtn" aria-label="Logout" style="display: none;">
+          <span class="material-icons" aria-hidden="true">logout</span>
+        </button>
+        <a href="cart.html" class="icon-btn" id="cartBtn" aria-label="Cart">
+          <span class="material-icons" aria-hidden="true">shopping_cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <section class="product-detail-section">
+    <div class="product-detail-container">
+      <div class="product-images">
+        <div class="main-product-image">
+          <img id="productImage" src="" alt="Product">
+        </div>
+      </div>
+      <div class="product-info">
+        <h1 class="product-detail-name" id="productName">Product Name</h1>
+        <div class="product-detail-pricing">
+          <span class="product-detail-original-price" id="productOriginalPrice">₹0.00</span>
+          <span class="product-detail-sale-price" id="productSalePrice">₹0.00</span>
+          <span class="product-detail-discount-badge" id="productDiscount">0%</span>
+        </div>
+        <p class="product-detail-extra-discount">Save additional 6.25% GST on MRP</p>
+        <div class="product-divider"></div>
+        <div class="product-description">
+          <p>Premium quality cotton fabric with stretch for maximum comfort. Perfect for casual and semi-formal occasions. This product combines style with functionality, making it a must-have addition to your wardrobe.</p>
+        </div>
+        <div class="product-divider"></div>
+        <ul class="product-features">
+          <li>100% Premium Cotton</li>
+          <li>Stretch Fabric for Comfort</li>
+          <li>Machine Washable</li>
+          <li>Available in Multiple Sizes</li>
+          <li>Easy Returns & Exchange</li>
+        </ul>
+        <div class="product-divider"></div>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <button class="size-option">S</button>
+            <button class="size-option">M</button>
+            <button class="size-option selected">L</button>
+            <button class="size-option">XL</button>
+            <button class="size-option">XXL</button>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="add-to-cart-btn">Add to Cart</button>
+          <button class="add-to-wishlist-btn">Add to Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Get product data from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const productImage = urlParams.get('image');
+    const productName = urlParams.get('name');
+    const productOriginalPrice = urlParams.get('original');
+    const productSalePrice = urlParams.get('sale');
+    const productDiscount = urlParams.get('discount');
+    // Update product details
+    if (productImage) document.getElementById('productImage').src = productImage;
+    if (productName) document.getElementById('productName').textContent = productName;
+    if (productOriginalPrice) document.getElementById('productOriginalPrice').textContent = productOriginalPrice;
+    if (productSalePrice) document.getElementById('productSalePrice').textContent = productSalePrice;
+    if (productDiscount) document.getElementById('productDiscount').textContent = productDiscount;
+    // Size selector functionality
+    const sizeOptions = document.querySelectorAll('.size-option');
+    sizeOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        sizeOptions.forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+    // Check if user is logged in
+    function isUserLoggedIn() {
+      return localStorage.getItem('userLoggedIn') === 'true';
+    }
+    // Add to cart functionality
+    document.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+      // Check if user is logged in
+      if (!isUserLoggedIn()) {
+        // Show login modal directly
+        const loginModal = document.getElementById('loginModal');
+        if (loginModal) {
+          loginModal.style.display = 'flex';
+          setTimeout(() => {
+            loginModal.classList.add('active');
+            // Focus on the email input field for better UX
+            const emailInput = document.getElementById('emailInput');
+            if (emailInput) emailInput.focus();
+          }, 10);
+          document.body.style.overflow = 'hidden';
+          // Store the current product details to add after successful login
+          const selectedSize = document.querySelector('.size-option.selected');
+          const product = {
+            name: document.getElementById('productName').textContent,
+            image: document.getElementById('productImage').src,
+            originalPrice: document.getElementById('productOriginalPrice').textContent,
+            salePrice: document.getElementById('productSalePrice').textContent,
+            discount: document.getElementById('productDiscount').textContent,
+            size: selectedSize ? selectedSize.textContent : 'L'
+          };
+          localStorage.setItem('pendingCartItem', JSON.stringify(product));
+        }
+        return;
+      }
+      const selectedSize = document.querySelector('.size-option.selected');
+      const product = {
+        name: document.getElementById('productName').textContent,
+        image: document.getElementById('productImage').src,
+        originalPrice: document.getElementById('productOriginalPrice').textContent,
+        salePrice: document.getElementById('productSalePrice').textContent,
+        discount: document.getElementById('productDiscount').textContent,
+        size: selectedSize ? selectedSize.textContent : 'L'
+      };
+      // Add to cart using the function from script.js
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingProductIndex = cart.findIndex(item => item.name === product.name && item.size === product.size);
+      if (existingProductIndex > -1) {
+        cart[existingProductIndex].quantity += 1;
+      } else {
+        cart.push({
+          id: Date.now(),
+          ...product,
+          quantity: 1
+        });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      // Update cart count
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      const cartCountEl = document.getElementById('cartCount');
+      if (cartCountEl) cartCountEl.textContent = count;
+      // Silent add - no message needed
+      // Product is added, cart count will update automatically
+    });
+    // Add to wishlist functionality
+    document.querySelector('.add-to-wishlist-btn').addEventListener('click', function() {
+      // Check if user is logged in
+      if (!isUserLoggedIn()) {
+        alert('Please login first to add items to wishlist!');
+        window.location.href = 'index.html';
+        return;
+      }
+      // Silent add - no message needed
+      // Product is added, wishlist count will update automatically
+    });
+    // Update cart count on page load
+    function updateCartCountOnPage() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      const cartCountEl = document.getElementById('cartCount');
+      if (cartCountEl) cartCountEl.textContent = count;
+    }
+    updateCartCountOnPage();
+    // Account button
+    document.getElementById('accountBtn').addEventListener('click', function() {
+      alert('Login functionality');
+    });
+  </script>
+  <script>
+    // Check if user is logged in
+    function isUserLoggedIn() {
+      return localStorage.getItem('isLoggedIn') === 'true';
+    }
+    // Update UI based on login status
+    function updateAuthUI() {
+      const isLoggedIn = isUserLoggedIn();
+      document.getElementById('accountBtn').style.display = isLoggedIn ? 'none' : 'flex';
+      document.getElementById('logoutBtn').style.display = isLoggedIn ? 'flex' : 'none';
+    }
+    // Logout functionality
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      // Show confirmation modal or directly log out
+      if (confirm('Are you sure you want to log out?')) {
+        localStorage.removeItem('isLoggedIn');
+        updateAuthUI();
+        // Show logout success message
+        showToast('Logged out successfully', 'success');
+      }
+    });
+    // Show toast notification
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast-notification ${type}`;
+      toast.innerHTML = `
+        <span class="material-icons">${type === 'success' ? 'check_circle' : 'info'}</span>
+        <span>${message}</span>
+      `;
+      document.getElementById('toastContainer').appendChild(toast);
+      // Trigger reflow to enable animation
+      void toast.offsetWidth;
+      // Show toast
+      toast.classList.add('show');
+      // Remove toast after delay
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+    // Initialize UI on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthUI();
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.querySelector('.main-nav');
+      if (mobileMenuBtn && mainNav) {
+        mobileMenuBtn.addEventListener('click', function() {
+          mainNav.classList.toggle('active');
+          this.setAttribute('aria-expanded', 
+            this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'
+          );
+        });
+      }
+      // Mobile search toggle
+      const searchToggle = document.getElementById('searchToggle');
+      const navSearch = document.getElementById('navSearch');
+      if (searchToggle && navSearch) {
+        searchToggle.addEventListener('click', function() {
+          navSearch.classList.toggle('active');
+          if (navSearch.classList.contains('active')) {
+            navSearch.querySelector('input').focus();
+          }
+        });
+      }
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (mobileMenuBtn && mainNav && !mobileMenuBtn.contains(e.target) && !mainNav.contains(e.target)) {
+          mainNav.classList.remove('active');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+  <script>
+    // Handle login modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginModal = document.getElementById('loginModal');
+      const closeModalBtn = document.getElementById('closeModal');
+      const loginBtn = document.getElementById('loginBtn');
+      const emailInput = document.getElementById('emailInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const loginSuccessModal = document.getElementById('loginSuccessModal');
+      // Close modal when clicking the close button
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', function() {
+          if (loginModal) {
+            loginModal.classList.remove('active');
+            // Add a small delay before removing to allow for the fade-out animation
+            setTimeout(() => {
+              loginModal.style.display = 'none';
+            }, 300);
+            document.body.style.overflow = 'auto';
+            // Clear form
+            if (emailInput) emailInput.value = '';
+            if (passwordInput) passwordInput.value = '';
+          }
+        });
+      }
+      // Handle login button click
+      if (loginBtn && emailInput && passwordInput) {
+        loginBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const email = emailInput.value.trim();
+          const password = passwordInput.value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (email && password && emailRegex.test(email)) {
+            // Save login state
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            // Hide and remove login modal
+            if (loginModal) {
+              loginModal.classList.remove('active');
+              // Add a small delay before removing to allow for the fade-out animation
+              setTimeout(() => {
+                loginModal.style.display = 'none';
+              }, 300);
+              document.body.style.overflow = 'auto';
+              // Clear form
+              if (emailInput) emailInput.value = '';
+              if (passwordInput) passwordInput.value = '';
+            }
+            // Show success message
+            showToast('Login successful', 'success');
+            // Update UI
+            updateAuthUI();
+            // Check for pending cart item
+            const pendingItem = localStorage.getItem('pendingCartItem');
+            if (pendingItem) {
+              try {
+                const product = JSON.parse(pendingItem);
+                // Add to cart
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingProductIndex = cart.findIndex(item => 
+                  item.name === product.name && 
+                  (!product.size || item.size === product.size)
+                );
+                if (existingProductIndex > -1) {
+                  cart[existingProductIndex].quantity = (cart[existingProductIndex].quantity || 1) + 1;
+                } else {
+                  cart.push({
+                    id: Date.now(),
+                    name: product.name,
+                    image: product.image,
+                    originalPrice: product.originalPrice,
+                    salePrice: product.salePrice,
+                    size: product.size || 'M',
+                    quantity: 1
+                  });
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.removeItem('pendingCartItem');
+                // Update cart count
+                updateCartCountOnPage();
+              } catch (e) {
+                console.error('Error processing pending cart item:', e);
+              }
+            }
+          } else {
+            alert('Please enter a valid email address and password.');
+          }
+        });
+      }
+      // Close modal when clicking outside
+      if (loginModal) {
+        loginModal.addEventListener('click', function(e) {
+          if (e.target === loginModal) {
+            loginModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            // Clear form
+            if (emailInput) emailInput.value = '';
+            if (passwordInput) passwordInput.value = '';
+          }
+        });
+      }
+      // Close with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && loginModal && loginModal.classList.contains('active')) {
+          loginModal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+          // Clear form
+          if (emailInput) emailInput.value = '';
+          if (passwordInput) passwordInput.value = '';
+        }
+      });
+    });
+  </script>
+  <script src="js/script.js"></script>
+  <script>
+    // Mobile menu and search toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.querySelector('.main-nav');
+      const searchToggle = document.getElementById('searchToggle');
+      const navSearch = document.getElementById('navSearch');
+      // Mobile menu toggle
+      if (mobileMenuBtn && mainNav) {
+        mobileMenuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          mainNav.classList.toggle('active');
+          this.setAttribute('aria-expanded', 
+            this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'
+          );
+          // Close search if open
+          if (navSearch && navSearch.classList.contains('active')) {
+            navSearch.classList.remove('active');
+          }
+        });
+      }
+      // Mobile search toggle
+      if (searchToggle && navSearch) {
+        searchToggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navSearch.classList.toggle('active');
+          if (navSearch.classList.contains('active')) {
+            navSearch.querySelector('input').focus();
+          }
+          // Close menu if open
+          if (mainNav && mainNav.classList.contains('active')) {
+            mainNav.classList.remove('active');
+            if (mobileMenuBtn) {
+              mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+      }
+      // Close mobile menu and search when clicking outside
+      document.addEventListener('click', function(e) {
+        if (mainNav && mainNav.classList.contains('active') && 
+            !e.target.closest('.main-nav') && 
+            !e.target.closest('.mobile-menu-btn')) {
+          mainNav.classList.remove('active');
+          if (mobileMenuBtn) {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+        if (navSearch && navSearch.classList.contains('active') && 
+            !e.target.closest('.nav-search') && 
+            !e.target.closest('.search-toggle')) {
+          navSearch.classList.remove('active');
+        }
+      });
+      // Handle dropdown menus
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => {
+        const link = item.querySelector('.nav-link');
+        const dropdown = item.querySelector('.dropdown-menu');
+        if (link && dropdown) {
+          // Toggle dropdown on click (mobile)
+          link.addEventListener('click', function(e) {
+            if (window.innerWidth <= 1024) {
+              e.preventDefault();
+              e.stopPropagation();
+              // Close other open dropdowns
+              document.querySelectorAll('.nav-item').forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) {
+                  otherItem.classList.remove('active');
+                }
+              });
+              item.classList.toggle('active');
+            }
+          });
+          // Show dropdown on hover (desktop)
+          if (window.matchMedia('(min-width: 1025px)').matches) {
+            item.addEventListener('mouseenter', function() {
+              this.classList.add('hover');
+            });
+            item.addEventListener('mouseleave', function() {
+              this.classList.remove('hover');
+            });
+          }
+        }
+      });
+      // Handle window resize
+      function handleResize() {
+        if (window.innerWidth > 1024) {
+          // Reset mobile menu and search on desktop
+          if (mainNav) mainNav.classList.remove('active');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          if (navSearch) navSearch.classList.remove('active');
+        }
+      }
+      // Add resize event listener
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(handleResize, 250);
+      });
+    });
+    // Mobile menu toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.querySelector('.main-nav');
+      const searchToggle = document.getElementById('searchToggle');
+      const navSearch = document.getElementById('navSearch');
+      // Mobile menu toggle
+      if (mobileMenuBtn && mainNav) {
+        mobileMenuBtn.addEventListener('click', function() {
+          mainNav.classList.toggle('active');
+          this.setAttribute('aria-expanded', 
+            this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'
+          );
+        });
+      }
+      // Mobile search toggle
+      if (searchToggle && navSearch) {
+        searchToggle.addEventListener('click', function() {
+          navSearch.classList.toggle('active');
+          if (navSearch.classList.contains('active')) {
+            navSearch.querySelector('input').focus();
+          }
+        });
+      }
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (mobileMenuBtn && mainNav && !mobileMenuBtn.contains(e.target) && !mainNav.contains(e.target)) {
+          mainNav.classList.remove('active');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      // Dropdown menu functionality
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => {
+        const link = item.querySelector('.nav-link');
+        const dropdown = item.querySelector('.dropdown-menu');
+        if (link && dropdown) {
+          // Toggle dropdown on click (for mobile)
+          link.addEventListener('click', function(e) {
+            if (window.innerWidth <= 1024) {
+              e.preventDefault();
+              item.classList.toggle('active');
+            }
+          });
+          // Show dropdown on hover (for desktop)
+          if (window.innerWidth > 1024) {
+            item.addEventListener('mouseenter', function() {
+              this.classList.add('hover');
+            });
+            item.addEventListener('mouseleave', function() {
+              this.classList.remove('hover');
+            });
+          }
+        }
+      });
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.nav-item')) {
+          document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+          });
+        }
+      });
+      // Handle window resize
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 1024) {
+          document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          if (mainNav) mainNav.classList.remove('active');
+          if (navSearch) navSearch.classList.remove('active');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+  <footer class="footer">
+    <div class="footer-searches">
+      <span class="searches-label">Popular Searches:</span>
+      <a href="#jeans" class="search-link">Jeans</a>
+      <span class="separator">|</span>
+      <a href="#jackets" class="search-link">Jackets</a>
+      <span class="separator">|</span>
+      <a href="#tshirts" class="search-link">T-shirts</a>
+      <span class="separator">|</span>
+      <a href="#shirts" class="search-link">Shirts</a>
+      <span class="separator">|</span>
+      <a href="#shorts" class="search-link">Shorts</a>
+      <span class="separator">|</span>
+      <a href="#trousers" class="search-link">Trousers</a>
+      <span class="separator">|</span>
+      <a href="#sweatshirts" class="search-link">Sweatshirts</a>
+      <span class="separator">|</span>
+      <a href="#polo-tshirts" class="search-link">Polo T-shirts</a>
+    </div>
+    <div class="footer-newsletter">
+      <h2>Join Indian Terrain Club</h2>
+      <p>Sign up to receive our newsletter and exclusive offers.</p>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="tel:+919990904222" class="footer-link">
+                <span class="material-icons footer-contact-icon">call</span>
+                +91 999-090-4222
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@indianterrain.com" class="footer-link">
+                <span class="material-icons footer-contact-icon">email</span>
+                support@indianterrain.com
+              </a>
+            </li>
+            <li>
+              <a href="#store-locator" class="footer-link">
+                <span class="material-icons footer-contact-icon">store</span>
+                Store Locator
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>About Indian Terrain</h3>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">About Us</a></li>
+            <li><a href="#investor" class="footer-link">Investor Information</a></li>
+            <li><a href="#news" class="footer-link">In the News</a></li>
+            <li><a href="#blog" class="footer-link">Blog</a></li>
+            <li><a href="#sitemap" class="footer-link">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>My Account</h3>
+          <ul class="footer-links">
+            <li><a href="#profile" class="footer-link">My Profile</a></li>
+            <li><a href="#order" class="footer-link">Order</a></li>
+            <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+            <li><a href="#track-order" class="footer-link">Track Your Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Support</h3>
+          <ul class="footer-links">
+            <li><a href="#faqs" class="footer-link">FAQs</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#returns" class="footer-link">Cancellation, Returns and Refunds</a></li>
+            <li><a href="#terms" class="footer-link">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-features">
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/delivery--v1.png" alt="Free Delivery" class="feature-icon-img">
+        <span>Free Delivery</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/return-purchase.png" alt="Easy Returns" class="feature-icon-img">
+        <span>Easy Returns</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/lock--v1.png" alt="Secure payment" class="feature-icon-img">
+        <span>Secure payment</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">©2025 Indian Terrain / All rights reserved</p>
+        <div class="footer-social">
+          <span>Follow Us:</span>
+          <a href="https://www.facebook.com/IndianTerrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/indianterrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@IndianTerrainOfficial" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-container">
+      <div class="modal-left">
+        <div class="modal-logo">
+          <img src="images/logo/logo.png" alt="Indian Terrain" class="modal-logo-img">
+        </div>
+        <h3 class="modal-tagline">Click. Pick. Shop. Repeat.</h3>
+        <div class="modal-features">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="28" fill="white"/>
+                <circle cx="28" cy="28" r="20" fill="#FFE5E5"/>
+                <path d="M28 15C20.82 15 15 20.82 15 28C15 35.18 20.82 41 28 41C35.18 41 41 35.18 41 28C41 20.82 35.18 15 28 15Z" fill="#FF6B6B"/>
+                <path d="M24 28L26.5 30.5L32 25" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="24" r="2" fill="#FF8787"/>
+                <circle cx="34" cy="24" r="2" fill="#FF8787"/>
+                <path d="M22 32C22 32 24 34 28 34C32 34 34 32 34 32" stroke="#FF4444" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Fast hassle free shopping</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="28" fill="white"/>
+                <circle cx="28" cy="28" r="20" fill="#FFE5E5"/>
+                <path d="M28 15C20.82 15 15 20.82 15 28C15 35.18 20.82 41 28 41C35.18 41 41 35.18 41 28C41 20.82 35.18 15 28 15Z" fill="#FF6B6B"/>
+                <circle cx="23" cy="25" r="2" fill="white"/>
+                <circle cx="33" cy="25" r="2" fill="white"/>
+                <path d="M22 31C22 31 24 33 28 33C32 33 34 31 34 31" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 22C20 22 22 20 24 20" stroke="#FF4444" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M36 22C36 22 34 20 32 20" stroke="#FF4444" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Explore NEW drops</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="28" fill="white"/>
+                <circle cx="28" cy="28" r="20" fill="#E3F2FF"/>
+                <path d="M28 15C20.82 15 15 20.82 15 28C15 35.18 20.82 41 28 41C35.18 41 41 35.18 41 28C41 20.82 35.18 15 28 15Z" fill="#4A9EFF"/>
+                <circle cx="28" cy="24" r="4" fill="white"/>
+                <path d="M20 35C20 31 23 28 28 28C33 28 36 31 36 35" fill="white"/>
+                <path d="M24 26L25 25" stroke="#4A9EFF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M32 26L31 25" stroke="#4A9EFF" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>100% secure & spam free</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <button class="modal-close" id="closeModal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="login-form">
+          <h2>Login with Email</h2>
+          <form id="loginForm" onsubmit="return false;">
+            <div class="email-input-group">
+              <input type="email" class="email-input" placeholder="Email address" id="emailInput" required autocomplete="email">
+            </div>
+            <div class="password-input-group">
+              <input type="password" class="password-input" placeholder="Password" id="passwordInput" required autocomplete="current-password">
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="offersCheckbox" checked>
+              <label for="offersCheckbox">Subscribe to our newsletter</label>
+            </div>
+            <button type="button" class="login-btn" id="loginBtn">
+              <span>Login with</span>
+              <span style="font-style: italic; margin-left: 4px;">Email</span>
+            </button>
+            <p class="privacy-text">
+              By Proceeding, I agree to my data being processed as per our <a href="#" class="privacy-link">Privacy Policy</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

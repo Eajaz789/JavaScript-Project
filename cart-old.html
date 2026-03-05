@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Indian Terrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --navy-blue: #002147;
+      --gold: #d9a760;
+      --light-gray: #f5f5f5;
+      --medium-gray: #666;
+      --dark-gray: #333;
+    }
+    .cart-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .empty-cart-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      opacity: 0.3;
+    }
+    .empty-cart h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--navy-blue);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    .empty-cart p {
+      font-size: 16px;
+      color: var(--medium-gray);
+      margin-bottom: 30px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .return-shop-btn {
+      background-color: var(--navy-blue);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .return-shop-btn:hover {
+      background-color: #001a3d;
+    }
+    .faq-section {
+      background-color: var(--light-gray);
+      padding: 60px 0;
+      margin-top: 40px;
+    }
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .faq-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: var(--navy-blue);
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+    .faq-item {
+      margin-bottom: 20px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .faq-question {
+      background-color: white;
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--navy-blue);
+    }
+    .faq-question:hover {
+      background-color: #f8f9fa;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-icon.active {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      background-color: white;
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-answer.active {
+      max-height: 200px;
+      padding: 20px;
+    }
+    .faq-answer p {
+      color: var(--medium-gray);
+      line-height: 1.6;
+      margin: 0;
+    }
+    @media (max-width: 768px) {
+      .cart-container {
+        padding: 20px 15px;
+      }
+      .empty-cart {
+        padding: 40px 15px;
+      }
+      .empty-cart-icon {
+        width: 80px;
+        height: 80px;
+      }
+      .empty-cart h2 {
+        font-size: 24px;
+      }
+      .faq-container {
+        padding: 0 15px;
+      }
+      .faq-title {
+        font-size: 28px;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .search-container {
+        width: 200px;
+      }
+      .nav-list {
+        display: none;
+      }
+      .header-actions {
+        gap: 15px;
+      }
+    }
+    @media (max-width: 480px) {
+      .header-content,
+      .nav-container,
+      .cart-container,
+      .faq-container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .empty-cart h2 {
+        font-size: 20px;
+      }
+      .faq-title {
+        font-size: 24px;
+      }
+      .search-container {
+        width: 150px;
+      }
+    }
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 20px;
+      padding: 20px;
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+    }
+    .cart-item-image {
+      width: 120px;
+      height: 160px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item-name {
+      font-family: 'Roboto', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #000;
+      margin: 0;
+    }
+    .cart-item-size {
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      color: #666;
+    }
+    .cart-item-price {
+      font-family: 'Roboto', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #000;
+    }
+    .cart-item-original-price {
+      font-size: 16px;
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+    .cart-item-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #e8e8e8;
+      border-radius: 4px;
+      padding: 5px;
+    }
+    .quantity-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px 10px;
+      color: #000;
+    }
+    .quantity-btn:hover {
+      color: #666;
+    }
+    .quantity-value {
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #ff6b35;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+    .remove-btn:hover {
+      color: #ff4500;
+    }
+    .cart-summary {
+      background: white;
+      padding: 30px;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      position: sticky;
+      top: 20px;
+    }
+    .cart-summary h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-family: 'Roboto', sans-serif;
+    }
+    .summary-row.total {
+      border-top: 2px solid #e8e8e8;
+      margin-top: 10px;
+      padding-top: 20px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+    .checkout-btn:hover {
+      background: #333;
+    }
+    .cart-with-items {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 30px;
+    }
+    @media (max-width: 992px) {
+      .cart-with-items {
+        grid-template-columns: 1fr;
+      }
+      .cart-summary {
+        position: static;
+      }
+    }
+    @media (max-width: 768px) {
+      .cart-item {
+        grid-template-columns: 100px 1fr;
+        gap: 15px;
+      }
+      .cart-item-actions {
+        grid-column: 2;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script src="load-header.js"></script>
+                <li><a href="#shorts" class="dropdown-link">Shorts</a></li>
+                <li><a href="#joggers" class="dropdown-link">Joggers</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_bottomwear.jpg" alt="Bottom Wear Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#festive-edit" class="nav-link">FESTIVE EDIT</a>
+          </li>
+          <li class="nav-item">
+            <a href="#plus-size" class="nav-link">PLUS SIZE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#festive-sale" class="nav-link">FESTIVE SALE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#festive-sale-shirts" class="dropdown-link">Festive Sale Shirts</a></li>
+                <li><a href="#festive-sale-t-shirts" class="dropdown-link">Festive Sale T-shirts</a></li>
+                <li><a href="#festive-sale-jeans" class="dropdown-link">Festive Sale Jeans</a></li>
+                <li><a href="#festive-sale-trousers" class="dropdown-link">Festive Sale Trousers</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <span class="material-icons" aria-hidden="true">favorite_border</span>
+          <span class="wishlist-badge" id="wishlistCount">0</span>
+        </a>
+        <button class="icon-btn" id="accountBtn" aria-label="Account">
+          <span class="material-icons" aria-hidden="true">person_outline</span>
+        </button>
+        <a href="cart.html" class="icon-btn" id="cartBtn" aria-label="Cart">
+          <span class="material-icons" aria-hidden="true">shopping_cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="cart-container" id="cartContainer">
+  </div>
+  <section class="faq-section">
+    <div class="faq-container">
+      <h2 class="faq-title">HELP FAQs</h2>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span>How can I pay for my order on Indian Terrain?</span>
+          <span class="material-icons faq-icon">expand_more</span>
+        </div>
+        <div class="faq-answer">
+          <p>You can pay for your order using various payment methods including credit/debit cards, net banking, UPI, wallets, and cash on delivery. We accept all major credit cards (Visa, MasterCard, American Express) and provide a secure payment gateway for online transactions.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span>What should I do if payment fails?</span>
+          <span class="material-icons faq-icon">expand_more</span>
+        </div>
+        <div class="faq-answer">
+          <p>If your payment fails, please check your card details, internet connection, and account balance. You can also try using a different payment method. If the issue persists, contact your bank or our customer support team for assistance.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span>Is it safe to use my credit card online?</span>
+          <span class="material-icons faq-icon">expand_more</span>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, it is completely safe to use your credit card on Indian Terrain. We use industry-standard SSL encryption and secure payment gateways to protect your financial information. Your card details are never stored on our servers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="script.js"></script>
+  <script>
+    // Load cart items from localStorage (reuse global cart from script.js)
+    cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartContainer = document.getElementById('cartContainer');
+    console.log('Cart loaded:', cart);
+    console.log('Cart length:', cart.length);
+    function renderCart() {
+      console.log('Rendering cart with', cart.length, 'items');
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <div class="empty-cart">
+            <svg class="empty-cart-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="none" stroke="#002147" stroke-width="2" opacity="0.3">
+                <path d="M16 24h32l-4 20H20l-4-20z"/>
+                <circle cx="24" cy="44" r="4"/>
+                <circle cx="44" cy="44" r="4"/>
+                <path d="M20 24L12 8H4"/>
+                <path d="M44 24L52 8h8"/>
+              </g>
+            </svg>
+            <h2>YOUR CART IS EMPTY.</h2>
+            <p>Before proceed to checkout you must add some products to your shopping cart...</p>
+            <button class="return-shop-btn" onclick="window.location.href='index.html'">
+              RETURN TO SHOP
+            </button>
+          </div>
+        `;
+      } else {
+        const subtotal = cart.reduce((total, item) => {
+          const price = parseFloat(item.salePrice.replace(/[₹,]/g, ''));
+          return total + (price * item.quantity);
+        }, 0);
+        const discount = cart.reduce((total, item) => {
+          const originalPrice = parseFloat(item.originalPrice.replace(/[₹,]/g, ''));
+          const salePrice = parseFloat(item.salePrice.replace(/[₹,]/g, ''));
+          return total + ((originalPrice - salePrice) * item.quantity);
+        }, 0);
+        const total = subtotal;
+        cartContainer.innerHTML = `
+          <div class="cart-with-items">
+            <div class="cart-items">
+              ${cart.map(item => `
+                <div class="cart-item">
+                  <div class="cart-item-image">
+                    <img src="${item.image}" alt="${item.name}">
+                  </div>
+                  <div class="cart-item-details">
+                    <h3 class="cart-item-name">${item.name}</h3>
+                    <p class="cart-item-size">Size: ${item.size}</p>
+                    <div class="cart-item-price">
+                      <span class="cart-item-original-price">${item.originalPrice}</span>
+                      <span>${item.salePrice}</span>
+                    </div>
+                  </div>
+                  <div class="cart-item-actions">
+                    <div class="quantity-controls">
+                      <button class="quantity-btn" onclick="decreaseQuantity(${item.id})">-</button>
+                      <span class="quantity-value">${item.quantity}</span>
+                      <button class="quantity-btn" onclick="increaseQuantity(${item.id})">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="cart-summary">
+              <h2>Order Summary</h2>
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>₹${subtotal.toFixed(2)}</span>
+              </div>
+              <div class="summary-row">
+                <span>Discount:</span>
+                <span style="color: #28a745;">-₹${discount.toFixed(2)}</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span>₹${total.toFixed(2)}</span>
+              </div>
+              <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+          </div>
+        `;
+      }
+      // Update cart count in header
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      const cartCountEl = document.getElementById('cartCount');
+      if (cartCountEl) cartCountEl.textContent = count;
+    }
+    function increaseQuantity(id) {
+      const item = cart.find(item => item.id === id);
+      if (item) {
+        item.quantity += 1;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+    }
+    function decreaseQuantity(id) {
+      const item = cart.find(item => item.id === id);
+      if (item && item.quantity > 1) {
+        item.quantity -= 1;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+    }
+    function removeItem(id) {
+      cart = cart.filter(item => item.id !== id);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+    function checkout() {
+      alert('Proceeding to checkout! Total items: ' + cart.reduce((total, item) => total + item.quantity, 0));
+    }
+    // Initial render
+    renderCart();
+  </script>
+</body>
+</html>

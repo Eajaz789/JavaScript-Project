@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Arrivals - Indian Terrain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    h1,h2,h3,h4,h5,h6,
+    .brand-title,
+    .announcement-bar,
+    .main-header .logo img + .brand-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+    }
+  </style>
+  <style>
+    .footer,
+    .footer h1, .footer h2, .footer h3, .footer h4, .footer h5, .footer h6,
+    .footer-newsletter h2,
+    .footer-column h3,
+    .footer-searches .searches-label,
+    .footer-bottom .copyright {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+    }
+    .footer {
+      background-color: #cbb588;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer"></div>
+  <div class="announcement-bar">
+    Diwali Sale: Additional 15% OFF on order of ₹2999 or above
+  </div>
+  <header class="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo/logo.png" alt="Indian Terrain">
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-bar">
+    <div class="nav-container">
+     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span class="material-icons">menu</span>
+      </button>
+      <button class="search-toggle" id="searchToggle" aria-label="Search">
+        <span class="material-icons">search</span>
+      </button>
+      <nav class="main-nav">
+        <div class="nav-search" id="navSearch">
+          <input type="text" class="search-input" placeholder="Search products...">
+          <button class="search-button" type="button" aria-label="Search">
+            <span class="material-icons">search</span>
+          </button>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="new-arrivals.html" class="nav-link active">NEW ARRIVALS</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="shirts.html" class="nav-link">SHIRTS</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="shirts.html?category=printed" class="dropdown-link">Printed Shirts</a></li>
+                <li><a href="shirts.html?category=solid" class="dropdown-link">Solid Shirts</a></li>
+                <li><a href="shirts.html?category=checked" class="dropdown-link">Checked Shirts</a></li>
+                <li><a href="shirts.html?category=striped" class="dropdown-link">Striped Shirts</a></li>
+                <li><a href="shirts.html?category=linen" class="dropdown-link">Linen Shirts</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_shirts.jpg" alt="Shirts Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="bottomwear.html" class="nav-link">BOTTOM WEAR</a>
+            <div class="dropdown-menu dropdown-with-image">
+              <ul class="dropdown-list">
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#shorts" class="dropdown-link">Shorts</a></li>
+                <li><a href="#joggers" class="dropdown-link">Joggers</a></li>
+              </ul>
+              <div class="dropdown-image">
+                <img src="images/nav/nav_bottomwear.jpg" alt="Bottom Wear Collection">
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="winter-wear.html" class="nav-link">WINTERWEAR</a>
+          </li>
+          <li class="nav-item">
+            <a href="#plus-size" class="nav-link">PLUS SIZE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#shirts" class="dropdown-link">Shirts</a></li>
+                <li><a href="#polos" class="dropdown-link">Polos</a></li>
+                <li><a href="#jeans" class="dropdown-link">Jeans</a></li>
+                <li><a href="#trousers" class="dropdown-link">Trousers</a></li>
+                <li><a href="#t-shirts" class="dropdown-link">T-shirts</a></li>
+                <li><a href="#layer-up" class="dropdown-link">Layer Up</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#winter-sale" class="nav-link">WINTER SALE</a>
+            <div class="dropdown-menu">
+              <ul class="dropdown-list">
+                <li><a href="#winter-sale-collection" class="dropdown-link">Winter Sale Collection</a></li>
+                <li><a href="#festive-sale-t-shirts" class="dropdown-link">Festive Sale T-shirts</a></li>
+                <li><a href="#festive-sale-jeans" class="dropdown-link">Festive Sale Jeans</a></li>
+                <li><a href="#festive-sale-trousers" class="dropdown-link">Festive Sale Trousers</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="wishlist.html" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <span class="material-icons" aria-hidden="true">favorite_border</span>
+          <span class="wishlist-badge" id="wishlistCount">0</span>
+        </a>
+        <button class="icon-btn" id="accountBtn" aria-label="Account" style="display: flex;">
+          <span class="material-icons" aria-hidden="true">person_outline</span>
+        </button>
+        <button class="icon-btn" id="logoutBtn" aria-label="Logout" style="display: none;">
+          <span class="material-icons" aria-hidden="true">logout</span>
+        </button>
+        <a href="cart.html" class="icon-btn" id="cartBtn" aria-label="Cart">
+          <span class="material-icons" aria-hidden="true">shopping_cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <section class="new-arrivals-section">
+    <div class="container">
+      <h1 class="section-heading">New Arrivals</h1>
+      <div class="categories-grid">
+        <div class="category-item">
+          <div class="category-icon">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Shirt_icon_22082025.png?v=1755858061&width=400" alt="Shirts" loading="lazy">
+          </div>
+          <h3 class="category-name">Shirts</h3>
+        </div>
+        <div class="category-item">
+          <div class="category-icon">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Trouser_1_icon_22082025.png?v=1755858061&width=400" alt="Trousers" loading="lazy">
+          </div>
+          <h3 class="category-name">Trousers</h3>
+        </div>
+        <div class="category-item">
+          <div class="category-icon">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Polo_T-Shirt_Icon_400.png?v=1755686386&width=400" alt="Polos" loading="lazy">
+          </div>
+          <h3 class="category-name">Polos</h3>
+        </div>
+        <div class="category-item">
+          <div class="category-icon">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Crew_Necks_T-shirts_Icon_400.png?v=1755686386&width=400" alt="T-Shirts" loading="lazy">
+          </div>
+          <h3 class="category-name">T-Shirts</h3>
+        </div>
+        <div class="category-item">
+          <div class="category-icon">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Jeams_icon_22082025.png?v=1755858061&width=400" alt="Jeans" loading="lazy">
+          </div>
+          <h3 class="category-name">Jeans</h3>
+        </div>
+        <div class="category-item">
+          <div class="category-icon">
+            <img src="https://www.indianterrain.com/cdn/shop/files/Layer-Up_icon_22082025.png?v=1755858061&width=400" alt="Layer Up" loading="lazy">
+          </div>
+          <h3 class="category-name">Layer Up</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="products-section">
+    <div class="container">
+      <div class="products-header">
+        <div class="sort-container">
+          <label for="sort-by">Sort by:</label>
+          <select id="sort-by" class="sort-dropdown">
+            <option value="popularity">Popularity</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </div>
+      </div>
+      <div class="new-arrivals-products-grid">
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09870SS-Green_02_da104d57-83b3-43b2-8663-7a737610506f.jpg?v=1753272508&width=700" alt="Men Checked Half Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Checked Half Sleeve Cotton Shirt</h3>
+            <p>₹2,499</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #3d5a40;"></span>
+              <span class="color-option" style="background: #7a5c4d;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09866LS-Purple_02_5b6ee4c7-4e8a-4f2f-8b97-9b147dc88325.jpg?v=1753272484&width=700" alt="Men Checked Full Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Checked Full Sleeve Cotton Shirt</h3>
+            <p>₹2,599</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #e8e8e8;"></span>
+              <span class="color-option" style="background: #add8e6;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09862LS-Brown_02_081667da-21da-4b9a-a0cd-acba87109a82.jpg?v=1749209306&width=700" alt="Men Checked Full Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Checked Full Sleeve Cotton Shirt</h3>
+            <p>₹2,499</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #8b4513;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMDN01990-Black_02_48c46eb6-e0f6-4ce6-b116-b5cd57264bb4.jpg?v=1753272103&width=700" alt="Men Trouser">
+          </div>
+          <div class="product-details">
+            <h3>Men Brooklyn Fit Cotton Stretch Trousers</h3>
+            <p>₹1,999</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #c3b091;"></span>
+              <span class="color-option" style="background: #333;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://www.indianterrain.com/cdn/shop/files/ITMSH05398LS-Burgundy_02.jpg?v=1741240019&width=700" alt="Men Solid Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Solid Full Sleeve Cotton Stretch Shirt</h3>
+            <p>₹2,999</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #800020;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01759-Khaki_01_49ce0df3-03f2-4a49-994a-51c1d1e85486.jpg?v=1721816584&width=700" alt="Men Trousers">
+          </div>
+          <div class="product-details">
+            <h3>Men Brooklyn Fit Cotton Stretch Trousers</h3>
+            <p>₹1,799</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #c3b091;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09870SS-Green_02_da104d57-83b3-43b2-8663-7a737610506f.jpg?v=1753272508&width=700" alt="Men Short Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Short Sleeve Cotton Shirt</h3>
+            <p>₹2,299</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #228B22;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMSH09866LS-Purple_02_5b6ee4c7-4e8a-4f2f-8b97-9b147dc88325.jpg?v=1753272484&width=700" alt="Men Long Sleeve Cotton Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Long Sleeve Cotton Shirt</h3>
+            <p>₹2,799</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #800080;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://cdn.shopify.com/s/files/1/0839/1806/1866/files/ITMTR01168-Dark-Navy_02.jpg?v=1718952451&width=700" alt="Men Cotton Trousers">
+          </div>
+          <div class="product-details">
+            <h3>Men Brooklyn Fit Cotton Stretch Trousers</h3>
+            <p>₹1,899</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #191970;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01170-Black_01.jpg?v=1707629830&width=700" alt="Men Trousers">
+          </div>
+          <div class="product-details">
+            <h3>Men Brooklyn Fit Cotton Stretch Trousers</h3>
+            <p>₹1,799</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #000;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://www.indianterrain.com/cdn/shop/files/ITMTR01138-Black_01_0eb27e48-3904-4521-98d7-f6c8ba4fdbd7.jpg?v=1718950408&width=700" alt="Men Trousers">
+          </div>
+          <div class="product-details">
+            <h3>Men Brooklyn Fit Cotton Stretch Trousers</h3>
+            <p>₹1,999</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #000;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="new-product-card">
+          <div class="new-badge"></div>
+          <div class="product-img-container">
+            <img src="https://www.indianterrain.com/cdn/shop/files/ITMSO00249_Darkgrey_01.jpg?v=1707624264&width=700" alt="Men Solid Shirt">
+          </div>
+          <div class="product-details">
+            <h3>Men Solid Full Sleeve Cotton Shirt</h3>
+            <p>₹2,799</p>
+            <p>Save Additional 6.25% GST On MRP</p>
+            <div class="color-options">
+              <span class="color-option" style="background: #696969;"></span>
+            </div>
+            <div class="product-actions">
+              <button class="new-add-to-cart">Add to Cart</button>
+              <button class="new-add-to-wishlist">
+                <span class="material-icons">favorite_border</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="18,15 12,9 6,15"></polyline>
+    </svg>
+  </button>
+  <footer class="footer">
+    <div class="footer-searches">
+      <span class="searches-label">Popular Searches:</span>
+      <a href="#jeans" class="search-link">Jeans</a>
+      <span class="separator">|</span>
+      <a href="#jackets" class="search-link">Jackets</a>
+      <span class="separator">|</span>
+      <a href="#tshirts" class="search-link">T-shirts</a>
+      <span class="separator">|</span>
+      <a href="#shirts" class="search-link">Shirts</a>
+      <span class="separator">|</span>
+      <a href="#shorts" class="search-link">Shorts</a>
+      <span class="separator">|</span>
+      <a href="#trousers" class="search-link">Trousers</a>
+      <span class="separator">|</span>
+      <a href="#sweatshirts" class="search-link">Sweatshirts</a>
+      <span class="separator">|</span>
+      <a href="#polo-tshirts" class="search-link">Polo T-shirts</a>
+    </div>
+    <div class="footer-newsletter">
+      <h2>Join Indian Terrain Club</h2>
+      <p>Sign up to receive our newsletter and exclusive offers.</p>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="tel:+919990904222" class="footer-link">
+                <span class="material-icons footer-contact-icon">call</span>
+                +91 999-090-4222
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@indianterrain.com" class="footer-link">
+                <span class="material-icons footer-contact-icon">email</span>
+                support@indianterrain.com
+              </a>
+            </li>
+            <li>
+              <a href="#store-locator" class="footer-link">
+                <span class="material-icons footer-contact-icon">store</span>
+                Store Locator
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>About Indian Terrain</h3>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">About Us</a></li>
+            <li><a href="#investor" class="footer-link">Investor Information</a></li>
+            <li><a href="#news" class="footer-link">In the News</a></li>
+            <li><a href="#blog" class="footer-link">Blog</a></li>
+            <li><a href="#sitemap" class="footer-link">Site Map</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>My Account</h3>
+          <ul class="footer-links">
+            <li><a href="#profile" class="footer-link">My Profile</a></li>
+            <li><a href="#order" class="footer-link">Order</a></li>
+            <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+            <li><a href="#track-order" class="footer-link">Track Your Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Support</h3>
+          <ul class="footer-links">
+            <li><a href="#faqs" class="footer-link">FAQs</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#returns" class="footer-link">Cancellation, Returns and Refunds</a></li>
+            <li><a href="#terms" class="footer-link">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-features">
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/delivery--v1.png" alt="Free Delivery" class="feature-icon-img">
+        <span>Free Delivery</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/return-purchase.png" alt="Easy Returns" class="feature-icon-img">
+        <span>Easy Returns</span>
+      </div>
+      <div class="feature-box">
+        <img src="https://img.icons8.com/ios/50/000000/lock--v1.png" alt="Secure payment" class="feature-icon-img">
+        <span>Secure payment</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">©2025 Indian Terrain / All rights reserved</p>
+        <div class="footer-social">
+          <span>Follow Us:</span>
+          <a href="https://www.facebook.com/IndianTerrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/indianterrain" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@IndianTerrainOfficial" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script src="js/sorting.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const newProductCards = document.querySelectorAll('.new-product-card');
+      newProductCards.forEach(card => {
+        const addToCartBtn = card.querySelector('.new-add-to-cart');
+        const addToWishlistBtn = card.querySelector('.new-add-to-wishlist');
+        card.addEventListener('click', function(e) {
+          if (e.target.classList.contains('new-add-to-cart') || 
+              e.target.classList.contains('new-add-to-wishlist') ||
+              e.target.closest('.new-add-to-cart') ||
+              e.target.closest('.new-add-to-wishlist')) {
+            return;
+          }
+          const img = this.querySelector('img');
+          const name = this.querySelector('h3').textContent;
+          const price = this.querySelector('p').textContent;
+          const productUrl = `product-detail.html?image=${encodeURIComponent(img.src)}&name=${encodeURIComponent(name)}&original=${encodeURIComponent(price)}&sale=${encodeURIComponent(price)}&discount=0%`;
+          window.location.href = productUrl;
+        });
+        if (addToCartBtn) {
+          addToCartBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (!isUserLoggedIn()) {
+              alert('Please login first to add items to cart!');
+              window.location.href = 'index.html#login';
+              return;
+            }
+            const productName = card.querySelector('h3').textContent;
+            const productPrice = card.querySelector('p').textContent;
+            const productImage = card.querySelector('img').src;
+            const product = {
+              name: productName,
+              image: productImage,
+              originalPrice: productPrice,
+              salePrice: productPrice,
+              discount: '0%',
+              size: 'L'
+            };
+            // Add to cart
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingProductIndex = cart.findIndex(item => item.name === product.name);
+            if (existingProductIndex > -1) {
+              cart[existingProductIndex].quantity += 1;
+            } else {
+              cart.push({
+                id: Date.now(),
+                ...product,
+                quantity: 1
+              });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            // Button feedback
+            this.textContent = 'Added!';
+            this.style.background = '#28a745';
+            setTimeout(() => {
+              this.textContent = 'ADD TO CART';
+              this.style.background = '#000';
+            }, 1500);
+          });
+        }
+        // Add to wishlist functionality
+        if (addToWishlistBtn) {
+          addToWishlistBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (!isUserLoggedIn()) {
+              alert('Please login first to add items to wishlist!');
+              window.location.href = 'index.html#login';
+              return;
+            }
+            const productName = card.querySelector('h3').textContent;
+            const productPrice = card.querySelector('p').textContent;
+            const productImage = card.querySelector('img').src;
+            const product = {
+              name: productName,
+              image: productImage,
+              originalPrice: productPrice,
+              salePrice: productPrice,
+              discount: '0%'
+            };
+            // Add to wishlist
+            const added = addToWishlist(product);
+            if (added) {
+              const icon = this.querySelector('.material-icons');
+              if (icon) {
+                icon.textContent = 'favorite';
+                this.style.borderColor = '#ff6b35';
+                this.style.background = '#ff6b35';
+                this.style.color = 'white';
+              }
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
